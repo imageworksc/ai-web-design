@@ -17,8 +17,9 @@
    so the block can still be diffed against the pages it came from.
 
    PART TWO — this page's own block, from line ~790, also in document order:
-   type scale, hero, argument plate, before/after, process, plate, scope,
-   platform, pricing, FAQ, and the breakpoints this page has to restate.
+   type scale, hero, answer plate, before/after, process, scope, platform,
+   FAQ, the breakpoints this page has to restate, and the pieces the
+   December copy added.
 
    Single light theme. No dark mode — the brand commits to one visual world.
    ========================================================================== */
@@ -251,8 +252,6 @@ a { color: inherit; }
 /* --------------------------------------------------------------------------
    TYPE COMPONENTS
    -------------------------------------------------------------------------- */
-/* The shared system's .eyebrow lived here. This page carries no eyebrows —
-   they were taken out of the markup, and the rule went with them. */
 .sec-title {
   font-size: var(--step-3);
   letter-spacing: -.018em;
@@ -272,32 +271,6 @@ a { color: inherit; }
 .lead em { font-style: italic; }
 .band--cta .lead { color: rgba(226, 238, 252, .82); }
 .band--cta .lead strong { color: #fff; }
-/* A line drawn under each of the four terms, one after the next, the first
-   time the section is read. Painted as a background so it survives a line
-   break instead of leaving a floating box behind the text.
-
-   A line, not a marker stroke, and the words are not bold. They were both —
-   a .34em wash of green under 700-weight navy — and four of those in one
-   sentence is what the sentence looked like to the client: heavy, and
-   done by a machine. One device is enough, and the thin one is the one that
-   still reads as a sentence with four things pointed out in it. */
-.hl {
-  color: var(--navy);
-  padding: 0 .02em .1em;
-  background-image: linear-gradient(var(--green), var(--green));
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 0 2px;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-  transition: background-size .75s var(--ease);
-  transition-delay: calc(var(--i) * .24s + .3s);
-}
-.is-revealed .hl { background-size: 100% 2px; }
-
-/* Without the reveal script there is nothing to trigger the sweep, so the
-   lines are simply there from the start. */
-html:not([data-anim="on"]) .hl { background-size: 100% 2px; }
 
 /* --------------------------------------------------------------------------
    BUTTONS AND LINKS
@@ -373,30 +346,6 @@ html:not([data-anim="on"]) .hl { background-size: 100% 2px; }
 
 /* "Ready to discuss your project?" repeats seven times in the copy. One quiet
    rail keeps the repetition reading as rhythm instead of clutter. */
-.quote-rail {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 12px;
-  width: 100%;
-  margin-top: 6px;
-  padding-top: 22px;
-  border-top: 1px solid var(--border);
-  font-size: var(--step-0);
-  font-weight: 600;
-  color: var(--muted);
-}
-.quote-rail a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--green-ink);
-  font-weight: 800;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.quote-rail a .arrow { transition: transform .25s var(--ease); }
-.quote-rail a:hover .arrow { transform: translateX(5px); }
 
 .icon { flex: none; }
 
@@ -631,16 +580,6 @@ html:not([data-anim="on"]) .hl { background-size: 100% 2px; }
   align-items: flex-start;
   gap: 18px;
 }
-.cms-close {
-  margin-top: 6px;
-  padding-top: 20px;
-  border-top: 1px solid var(--border);
-  font-size: 15px;
-  line-height: 1.7;
-  color: var(--muted);
-  max-width: 46ch;
-}
-
 .cms-list {
   width: 100%;
   border-radius: var(--r);
@@ -711,24 +650,6 @@ html:not([data-anim="on"]) .hl { background-size: 100% 2px; }
 }
 
 /* --------------------------------------------------------------------------
-   CLOSING CTA
-   -------------------------------------------------------------------------- */
-.final { text-align: center; }
-.final .wrap { max-width: 1340px; }
-.final .stack { align-items: center; }
-.final .lead { margin-inline: auto; }
-
-/* Both closing lines are set to hold on a single line. The sizes are tied to
-   the viewport so the line shrinks to fit rather than breaking; below 560px it
-   is allowed to wrap, because holding one line there would drop the headline
-   under 15px. */
-.final .sec-title { max-width: none; white-space: nowrap; }
-.final .sec-title { font-size: clamp(19px, 3.62vw, 44px); }
-@media (max-width: 560px) {
-  .final .sec-title { white-space: normal; font-size: var(--step-3); max-width: 23ch; }
-}
-
-/* --------------------------------------------------------------------------
    REVEAL
    -------------------------------------------------------------------------- */
 [data-anim="on"] .reveal {
@@ -746,12 +667,12 @@ html:not([data-anim="on"]) .hl { background-size: 100% 2px; }
   /* the aside has nothing to stay beside once the list drops below it */
   .cms-split { grid-template-columns: 1fr; }
   .cms-aside { position: static; }
-  .cms-close { max-width: var(--measure); }
 }
 
 @media (max-width: 640px) {
   .btn-row { width: 100%; }
-  .btn-row .btn { flex: 1 1 100%; }
+  /* the longer calls wrap inside the button rather than push past the screen */
+  .btn-row .btn { flex: 1 1 100%; min-width: 0; height: auto; min-height: 52px; padding: 12px 18px; white-space: normal; text-align: center; line-height: 1.35; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -769,8 +690,6 @@ html:not([data-anim="on"]) .hl { background-size: 100% 2px; }
   .cms-row::after { display: none; }
   .cms-row:hover .cms-icon { transform: none; }
   .cms-row:hover .cms-body dt { transform: none; }
-  /* the lines stay, they just stop being drawn */
-  .hl { background-size: 100% 2px; transition: none; }
 }
 
 @media print {
@@ -812,19 +731,12 @@ html:not([data-anim="on"]) .hl { background-size: 100% 2px; }
 }
 .sec-title { font-size: clamp(26px, 3vw, 38px); line-height: 1.15; letter-spacing: -.5px; }
 .lead { font-size: 18px; line-height: 1.75; max-width: 720px; }
-.final .sec-title { font-size: clamp(19px, 3.1vw, 38px); }
 .cms-body dt { font-size: 20px; letter-spacing: -.3px; }
 .cms-body dd { font-size: 18px; line-height: 1.7; }
 .arrow-link { font-size: 14px; }
 .btn { font-size: 15px; }
 
 
-/* The stagger index the marker sweep counts off. The shared block stops at
-   three; the sentence this page marks up runs to four. */
-.hl-set .hl:nth-of-type(1) { --i: 0; }
-.hl-set .hl:nth-of-type(2) { --i: 1; }
-.hl-set .hl:nth-of-type(3) { --i: 2; }
-.hl-set .hl:nth-of-type(4) { --i: 3; }
 
 /* --------------------------------------------------------------------------
    HERO
@@ -1089,8 +1001,6 @@ html:not([data-anim="on"]) .hl { background-size: 100% 2px; }
    it under a hairline. The copy inside stays ranged left, which is what it
    needs to be read.
    -------------------------------------------------------------------------- */
-.answer-block { display: block; }
-
 .answer-card {
   display: flex;
   flex-direction: column;
@@ -1130,22 +1040,6 @@ html:not([data-anim="on"]) .hl { background-size: 100% 2px; }
   line-height: 1.75;
   color: var(--muted);
 }
-/* At the foot, under a hairline, the way the reference's own plate ends —
-   except here the foot is the line the whole section is built to land. */
-.answer-card__close {
-  margin-top: clamp(20px, 2.2vw, 28px);
-  padding-top: clamp(20px, 2.2vw, 28px);
-  border-top: 1px solid var(--border);
-  font-size: clamp(18px, .6vw + 16px, 20px);
-  font-weight: 700;
-  line-height: 1.55;
-  letter-spacing: -.01em;
-  color: var(--navy);
-}
-
-/* the link lines up with the card's left edge rather than the band's */
-.answer-more { max-width: 980px; margin: 22px auto 0; }
-
 /* --------------------------------------------------------------------------
    BEFORE / AFTER — one window, wiped
    Two drawings side by side asked the reader to hold one in mind while
@@ -1938,7 +1832,7 @@ html:not([data-anim="on"]) .hl { background-size: 100% 2px; }
 .steps-tabs {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   border-radius: var(--r) var(--r) 0 0;
   background: #eaeff6;
   border: 1px solid var(--border);
@@ -1948,9 +1842,12 @@ html:not([data-anim="on"]) .hl { background-size: 100% 2px; }
 .steps-tab {
   position: relative;
   display: flex;
-  align-items: center;
+  /* six stations leave each one too narrow for a mark beside its name, so the
+     mark stands over it */
+  flex-direction: column;
+  align-items: flex-start;
   gap: 14px;
-  padding: 22px 26px;
+  padding: 22px 18px 26px;
   border: 0;
   border-right: 1px solid #e0e7f0;
   background: transparent;
@@ -2036,7 +1933,7 @@ html:not([data-anim="on"]) .hl { background-size: 100% 2px; }
   left: 0;
   bottom: -2px;
   z-index: 1;
-  inline-size: 12.5%;
+  inline-size: 8.333%;
   block-size: 2px;
   background: linear-gradient(90deg, var(--blue), var(--green-ink));
   transition: inline-size .5s var(--ease);
@@ -2062,7 +1959,7 @@ html:not([data-anim="on"]) .hl { background-size: 100% 2px; }
   text-wrap: balance;
 }
 .steps-body { font-size: 18px; line-height: 1.7; color: var(--muted); }
-.steps-body + .steps-body { margin-top: 18px; }
+.steps-body strong { font-weight: 700; color: var(--navy); }
 
 /* what the step hands over, set behind a rule so it hangs off the story.
    Green on purpose: blue is the step you are on, green is what it delivers. */
@@ -2139,39 +2036,9 @@ html:not([data-anim="on"]) .hl { background-size: 100% 2px; }
 [data-steps][data-ready] .steps-panel + .steps-panel { border-top: 0; }
 
 /* --------------------------------------------------------------------------
-   THE PLATE — the line the process section lands on
-   Not a card: a green rule and the sentence beside it, which also echoes the
-   rail the steps have just come down.
-   -------------------------------------------------------------------------- */
-.plate {
-  width: 100%;
-  max-width: 780px;
-  margin-top: 30px;
-  padding: 4px 0 4px clamp(20px, 2vw, 28px);
-  border-left: 3px solid var(--green);
-}
-.plate p {
-  font-size: clamp(18px, .7vw + 16px, 21px);
-  line-height: 1.65;
-  color: var(--muted);
-}
-.plate p strong { color: var(--navy); font-weight: 800; }
-
-/* --------------------------------------------------------------------------
-   SUBHEAD — a short titled note inside a band
-   Used by the scope aside and by the pricing band.
-   -------------------------------------------------------------------------- */
-.sub { max-width: var(--measure); }
-.sub h3 { font-size: 20px; letter-spacing: -.3px; margin-bottom: 8px; }
-.sub p { font-size: 16.5px; line-height: 1.7; color: var(--muted); }
-
-/* --------------------------------------------------------------------------
    SPEC ROWS — what a page costs is the time it takes
-   The shared system's service list, with the hours off to the right of each
-   row. Off to the right and quiet: they were a 22px figure over an uppercase
-   label, which is a statistic being announced, and the client does not want
-   the hours announced — read, but not announced. The row is about the kind
-   of page; the hours are a note on it.
+   The shared system's service list. The hours are read inside each row's own
+   sentence, so nothing is announced beside it.
    -------------------------------------------------------------------------- */
 .spec-row { align-items: center; }
 .spec-body { flex: 1; }
@@ -2181,35 +2048,6 @@ html:not([data-anim="on"]) .hl { background-size: 100% 2px; }
    position, without being the loudest. */
 .spec-body dt { font-size: 19px; font-weight: 500; }
 .spec-body dd { font-size: 16px; }
-.spec-hours {
-  flex: none;
-  padding-left: 20px;
-  margin-left: auto;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.3;
-  font-variant-numeric: tabular-nums;
-  color: var(--faint);
-  white-space: nowrap;
-  text-align: right;
-}
-
-/* The call under the list, centred under it rather than hung off its left
-   edge, where it was reading as one more row. The shared rule above sets it
-   left; this one sits later and wins on order. */
-.quote-rail { justify-content: center; text-align: center; margin-top: 10px; padding-top: 26px; }
-
-@media (max-width: 560px) {
-  .spec-row { flex-wrap: wrap; }
-  .spec-hours {
-    text-align: left;
-    padding-left: 68px;
-    margin-left: 0;
-    width: 100%;
-    margin-top: 4px;
-  }
-}
-
 /* --------------------------------------------------------------------------
    PLATFORM — the two options, one under the other
    Side by side they were two columns of a comparison and each had to wrap its
@@ -2261,17 +2099,7 @@ html:not([data-anim="on"]) .hl { background-size: 100% 2px; }
 .platform-half--small .platform-icon { background: var(--tint-green); color: var(--green-ink); }
 .platform-half:hover .platform-icon { background: var(--navy); color: #fff; transform: scale(1.08); }
 
-/* who it is for, and what it is */
-.platform-name { display: flex; flex-direction: column; gap: 9px; padding-top: 2px; }
-.platform-badge {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  line-height: 1;
-  color: var(--faint);
-}
-.platform-half h3 { font-size: 22px; letter-spacing: -.3px; line-height: 1.25; }
+.platform-half h3 { padding-top: 10px; font-size: 22px; letter-spacing: -.3px; line-height: 1.25; }
 
 /* the case for it, behind a rule so the name reads as the label of a column
    rather than as the first line of the paragraph */
@@ -2291,208 +2119,9 @@ html:not([data-anim="on"]) .hl { background-size: 100% 2px; }
     grid-template-columns: 1fr;
     gap: 14px;
   }
-  .platform-name { padding-top: 0; }
+  .platform-half h3 { padding-top: 0; }
   .platform-copy { padding-left: 0; border-left: 0; }
 }
-
-/* --------------------------------------------------------------------------
-   PRICING — the rate as a figure, on the deep band
-   The band re-points the tokens, so the panel is built from light on the
-   ground rather than from a white card dropped onto it.
-   -------------------------------------------------------------------------- */
-/* Stretch, not start. The argument runs longer than the plate, so a plate
-   sized to its own content left a hole under it the width of the column. It
-   now takes the row's height and distributes what it holds: the figure at the
-   head, the qualification at the foot under a hairline — the way the source
-   ends its own answer block. */
-.price {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: clamp(32px, 4vw, 56px);
-  align-items: stretch;
-  width: 100%;
-  margin-top: 6px;
-}
-.price-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
-
-/* The turn from what the rate is to what it buys. A rule across the band
-   rather than a heading left floating between two blocks. */
-.price-turn {
-  width: 100%;
-  margin-top: clamp(18px, 2.4vw, 30px);
-  padding-top: clamp(24px, 2.8vw, 34px);
-  border-top: 1px solid var(--border);
-}
-.price-turn h3 { font-size: clamp(20px, 1.1vw + 16px, 24px); letter-spacing: -.3px; }
-
-/* ---- what the one rate buys ----
-   One panel with four parts, not four cards. As four bordered tiles with a
-   gap between them they read as four separate offers, and the point of the
-   line above them is that the rate buys the whole team at once. The border,
-   the ground and the green rule belong to the panel; the parts are divided
-   by hairlines inside it and nothing lifts on its own. */
-.team {
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0;
-  width: 100%;
-  margin-top: 4px;
-  border-radius: var(--r);
-  border: 1px solid var(--border);
-  background: rgba(255, 255, 255, .06);
-  transition: background-color .4s var(--ease);
-}
-.team::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  inset-inline: 0;
-  block-size: 3px;
-  background: var(--green);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform .45s var(--ease);
-}
-.team:hover { background: rgba(255, 255, 255, .10); }
-.team:hover::before { transform: scaleX(1); }
-.team-tile {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-  padding: clamp(22px, 2.2vw, 28px) clamp(20px, 2vw, 24px);
-}
-.team-tile + .team-tile { border-left: 1px solid var(--border); }
-.team-tile .chip { transition: background-color .35s var(--ease); }
-.team:hover .chip { background: var(--green); color: #14300a; }
-.team-tile h4 { font-size: 16.5px; font-weight: 800; letter-spacing: -.01em; line-height: 1.3; }
-.team-tile p { font-size: 14.5px; line-height: 1.6; color: var(--text, var(--muted)); }
-
-/* They land one after another, the way the ruled lists do elsewhere. */
-@media (prefers-reduced-motion: no-preference) {
-  .is-revealed .team-tile {
-    animation: team-in .55s var(--ease) backwards;
-    animation-delay: calc(var(--i) * .08s + .2s);
-  }
-}
-@keyframes team-in { from { opacity: 0; transform: translateY(14px); } }
-.team-tile:nth-child(1) { --i: 0; }
-.team-tile:nth-child(2) { --i: 1; }
-.team-tile:nth-child(3) { --i: 2; }
-.team-tile:nth-child(4) { --i: 3; }
-
-@media (prefers-reduced-motion: reduce) {
-  .team, .team::before, .team-tile .chip { transition: none; }
-}
-
-/* The deep band re-points its tokens but never its own colour, so anything
-   inside it that takes plain body ink — the ruled list does — came through
-   navy on navy. One declaration at the band, the way the tokens are done. */
-.band--deep { color: var(--text); }
-
-.rate {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 28px;
-  padding: clamp(28px, 3vw, 38px);
-  border-radius: var(--r);
-  border: 1px solid var(--border);
-  border-top: 3px solid var(--green);
-  background: rgba(255, 255, 255, .07);
-  transition: transform .4s var(--ease), background-color .4s var(--ease);
-}
-.rate > * { position: relative; z-index: 1; }
-.rate__head { transition: transform .4s var(--ease); }
-.rate:hover .rate__head { transform: translateY(-3px); }
-.rate::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background: radial-gradient(66% 54% at 24% 30%, rgba(128, 195, 74, .30), transparent 72%);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .45s var(--ease);
-}
-.rate:hover { transform: translateY(-4px); background: rgba(255, 255, 255, .10); }
-.rate:hover::after { opacity: 1; }
-.rate__fig {
-  display: flex;
-  align-items: baseline;
-  gap: 2px;
-  color: #fff;
-}
-.rate__fig i {
-  font-style: normal;
-  font-size: 28px;
-  font-weight: 800;
-  letter-spacing: -1px;
-  color: var(--green);
-}
-.rate__fig b {
-  font-size: 56px;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -2px;
-  font-variant-numeric: tabular-nums;
-}
-.rate__label {
-  margin-top: 10px;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--green);
-}
-.rate__sub {
-  padding-top: 20px;
-  border-top: 1px solid var(--border);
-  font-size: 15px;
-  line-height: 1.65;
-  color: var(--text, var(--muted));
-}
-
-@media (max-width: 900px) {
-  .price { grid-template-columns: 1fr; }
-  .team { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  /* two-up, the hairlines follow: the third part starts a row, so it loses
-     its left rule and the second row takes a top one */
-  .team-tile:nth-child(3) { border-left: 0; }
-  .team-tile:nth-child(n+3) { border-top: 1px solid var(--border); }
-}
-@media (max-width: 560px) {
-  .team { grid-template-columns: 1fr; }
-  .team-tile + .team-tile { border-left: 0; border-top: 1px solid var(--border); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .rate, .rate__head { transition: none; }
-  .rate:hover { transform: none; }
-  .rate:hover .rate__head { transform: none; }
-}
-
-/* --------------------------------------------------------------------------
-   SECTION HEAD — the centred header the FAQ band is introduced with
-   Taken from Custom Web Design, where it is the home's testimonial header
-   reused. This page has one section that wants it.
-   -------------------------------------------------------------------------- */
-/* The source sets this to 720px, which its own three-word heading clears.
-   "Questions We Get Asked Every Week" does not, and broke to two lines in a
-   box narrower than the list underneath it. Matched to the list's 860 instead,
-   so the header and the questions share one measure. */
-.sec-head {
-  text-align: center;
-  max-width: 860px;
-  margin: 0 auto 50px;
-  padding-inline: var(--gutter);
-}
-.sec-head h2 { max-width: none; }
 
 /* --------------------------------------------------------------------------
    FAQ
@@ -2578,9 +2207,12 @@ html:not([data-anim="on"]) .hl { background-size: 100% 2px; }
   color: var(--muted);
 }
 .faq-answer p { max-width: 68ch; }
-/* Every answer on this page is a single paragraph, so this changes nothing
-   today — it is here so a second one does not run into the first. */
-.faq-answer p + p { margin-top: 16px; }
+.faq-answer > * + * { margin-top: 16px; }
+.faq-answer ul { padding-left: 20px; }
+.faq-answer li { list-style: disc; }
+.faq-answer li::marker { color: var(--green); }
+.faq-answer li + li { margin-top: 6px; }
+.faq .sec-title { margin-bottom: clamp(24px, 3vw, 36px); }
 
 /* The answer settles in wherever it opens — this works with or without the
    height transition below. */
@@ -2617,22 +2249,181 @@ html:not([data-anim="on"]) .hl { background-size: 100% 2px; }
   [data-steps][data-ready] .steps-panel { grid-template-columns: 1fr; gap: 32px; }
   .steps-out { border-left: 0; border-top: 1px solid #eaeff6; padding-left: 0; padding-top: 26px; }
 }
-/* The rail only reads as a rail in one row, so below the width four stations
-   can hold it goes two-up and the rail is dropped rather than faked — the
-   source's own call on the same component. */
+/* The rail only reads as a rail in one row, so below the width six stations
+   can hold it goes three-up, then two-up, and the rail is dropped rather than
+   faked — the source's own call on the same component. The tabs draw their
+   hairlines as shadows here so any fold divides cleanly. */
+@media (max-width: 1000px) {
+  .steps-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: hidden; }
+  .steps-tab {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border-right: 0;
+    box-shadow: 1px 1px 0 #e0e7f0;
+  }
+  .steps-tab::after, .steps-fill { display: none; }
+}
 @media (max-width: 780px) {
   .steps-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .steps-tab { padding: 14px; gap: 11px; }
-  .steps-tab:nth-of-type(2) { border-right: 0; }
-  .steps-tab:nth-of-type(-n+2) { border-bottom: 1px solid #e0e7f0; }
   .steps-tile { inline-size: 34px; block-size: 34px; border-radius: 9px; }
   .steps-tile svg { inline-size: 18px; block-size: 18px; }
   .steps-l { font-size: 14px; }
-  .steps-tab::after, .steps-fill { display: none; }
+}
+@media (max-width: 480px) {
+  .steps-tab { flex-direction: column; align-items: flex-start; }
 }
 
-/* the closing call centres its buttons */
-.final .btn-row { justify-content: center; margin-top: 12px; }
+/* --------------------------------------------------------------------------
+   THE DECEMBER COPY — what the new sections needed and the page did not have
+   -------------------------------------------------------------------------- */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+.eyebrow::before {
+  content: '';
+  flex: none;
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 3px rgba(128, 195, 74, .22);
+}
+
+/* a heading in two sentences turns where the second one starts */
+.sec-title--turn, .sec-title--full { max-width: none; }
+.sec-title--turn em { display: block; }
+.sec-title--statement { font-size: clamp(30px, 3.8vw, 46px); line-height: 1.12; letter-spacing: -1px; }
+.band--deep .sec-title em { color: var(--green); }
+
+/* The deep band re-points its tokens but never its own colour. */
+.band--deep { color: var(--text); }
+
+/* A light card standing on the deep band takes the page's own tokens back,
+   or everything drawn inside it comes through white on white. */
+.band--deep .ba-stage,
+.band--deep .platform-split {
+  --navy: #143c66;
+  --heading: #143c66;
+  --muted: #5a6b82;
+  --border: #e3eaf3;
+  color: var(--ink);
+}
+.band--deep .platform-half h3 { color: var(--navy); }
+.band--deep .compare-note,
+.band--deep .compare-note strong { color: rgba(226, 238, 252, .62); }
+.band--deep .compare-note.is-active { color: var(--text); }
+.band--deep .compare-note.is-active strong { color: #fff; }
+.band--deep .compare-note[data-ba-side="before"].is-active { border-left-color: rgba(226, 238, 252, .6); }
+.band--deep .ba-tag:not(.is-active) { color: rgba(226, 238, 252, .8); }
+.ba-tag { line-height: 1.35; }
+
+.band-cta { margin-top: 18px; }
+.answer-card .btn-row { margin-top: clamp(20px, 2.2vw, 28px); }
+.answer-card__def { font-weight: 700; color: var(--navy); }
+
+/* the two credentials under a call */
+.trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.trust li { display: inline-flex; align-items: center; gap: 9px; }
+.trust li::before {
+  content: '';
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--green);
+}
+.band--cta .trust { margin-top: 10px; color: rgba(226, 238, 252, .75); }
+
+/* the line a section lands on, under a short green rule */
+.punch {
+  margin-top: 18px;
+  max-width: 46ch;
+  font-size: clamp(19px, .7vw + 16px, 22px);
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -.2px;
+  color: #fff;
+}
+.stack > .punch { margin-top: 18px; }
+.punch::before,
+.pull::before {
+  content: '';
+  display: block;
+  inline-size: 44px;
+  block-size: 3px;
+  margin-bottom: 20px;
+  background: var(--green);
+}
+
+.stack > .pull { max-width: 860px; margin-block: 18px 10px; }
+.pull blockquote {
+  font-size: clamp(22px, 2.5vw, 30px);
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1.36;
+  letter-spacing: -.5px;
+  color: var(--navy);
+  text-wrap: pretty;
+}
+.pull figcaption { margin-top: 18px; font-size: 17px; font-weight: 600; color: var(--muted); }
+
+.adv .chip { inline-size: 28px; block-size: 28px; }
+.adv .chip svg { inline-size: 15px; block-size: 15px; }
+.adv .cms-body dd { font-size: 16.5px; }
+
+.stack > .scope-split { width: 100%; margin-top: 14px; }
+.stack > .scope-close {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  width: 100%;
+  margin-top: clamp(20px, 3vw, 36px);
+  padding-top: clamp(24px, 3vw, 36px);
+  border-top: 1px solid var(--border);
+}
+.scope-close p { max-width: 680px; font-size: 17px; line-height: 1.7; color: var(--muted); }
+.scope-close strong { color: var(--navy); }
+.scope-close .btn { flex: none; }
+
+.evo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(36px, 5vw, 72px);
+  align-items: center;
+}
+.evo-card {
+  padding: clamp(28px, 3.4vw, 44px);
+  border-radius: var(--r);
+  border-top: 3px solid var(--green);
+  background: var(--tint-blue);
+}
+.evo-card p { font-size: 17px; line-height: 1.75; color: var(--ink); }
+.evo-card .arrow-link { margin-top: 24px; }
+
+@media (max-width: 900px) {
+  .evo { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .stack > .scope-close { flex-direction: column; align-items: stretch; }
+}
 
 /* the symbol sheet is never drawn, only referenced */
 .icon-defs { position: absolute; }

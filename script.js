@@ -2,13 +2,13 @@
    ImageWorks Creative — AI Website Design
 
    Two things on this page need a script. The entrance reveal, because it has
-   to know when a section comes into view, and the process, because its four
+   to know when a section comes into view, and the process, because its six
    steps share one panel. Everything else is CSS.
 
    Both degrade to plain content if this file never runs: the stylesheet hides
    a reveal only while `data-anim` is set, and hides an inactive step panel
    only while `data-ready` is set, and this is the only thing that sets either.
-   Without it every section is visible and the four steps stack.
+   Without it every section is visible and the six steps stack.
 
    Loaded with `defer`, so the document is parsed by the time this runs, and
    wrapped so nothing here reaches the global scope.
