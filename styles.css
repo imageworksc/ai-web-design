@@ -2099,23 +2099,37 @@ a { color: inherit; }
 .tech-card h3 { font-size: 22px; letter-spacing: -.015em; color: var(--navy); }
 .tech-card p { margin-top: 10px; font-size: var(--ai-body); line-height: 1.7; color: var(--muted); }
 
-/* ---- website evolution: one loop, on open ground ---- */
-.evo-loop p {
-  margin-top: 22px;
+/* ---- website evolution: a page that keeps growing ---- */
+.evo-grow p {
+  margin-top: 20px;
   font-size: var(--ai-lead);
   font-weight: 600;
   text-align: center;
   color: var(--muted);
 }
-.art--loop { display: block; }
-.art--loop text { font-size: 16px; }
-.art--loop .evo-name { font-size: 18px; font-weight: 800; }
+.art--grow { display: block; }
+.art--grow text { font-size: 16px; }
 /* the drawing shrinks on a phone, so its labels are set larger inside it */
-@media (max-width: 560px) { .art--loop text { font-size: 18px; } }
+@media (max-width: 560px) { .art--grow text { font-size: 17.5px; } }
+/* the stem climbs, the leaves open one by one, and then they only stir */
 @media (prefers-reduced-motion: no-preference) {
-  .evo-dot { transform-origin: 210px 122px; animation: evo-turn 10s linear infinite; }
+  .evo-stem { stroke-dasharray: 100; }
+  [data-anim="on"] .reveal:not(.is-revealed) .evo-stem { stroke-dashoffset: 100; }
+  [data-anim="on"] .reveal:not(.is-revealed) .evo-leaf { transform: scale(0); }
+  .is-revealed .evo-stem { animation: evo-climb 1.8s var(--ease) .2s backwards; }
+  .is-revealed .evo-leaf {
+    animation: evo-open .7s var(--ease) var(--at) backwards,
+               evo-stir 4.5s ease-in-out calc(var(--at) + .7s) infinite alternate;
+  }
 }
-@keyframes evo-turn { to { transform: rotate(360deg); } }
+.evo-l1 { --at: .5s; }
+.evo-l2 { --at: .75s; }
+.evo-l3 { --at: 1.05s; }
+.evo-l4 { --at: 1.3s; }
+.evo-l5 { --at: 1.6s; }
+@keyframes evo-climb { from { stroke-dashoffset: 100; } }
+@keyframes evo-open { from { transform: scale(0); } }
+@keyframes evo-stir { to { transform: rotate(-5deg); } }
 
 .faq-answer { font-size: var(--ai-body); }
 

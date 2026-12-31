@@ -281,7 +281,7 @@
      holding a ten-minute-old stylesheet renders new markup against old rules
      — which looks like nothing changed, or worse, like the page is broken. A
      name it has never fetched cannot be answered from cache. -->
-<link rel="stylesheet" href="styles.css?v=52">
+<link rel="stylesheet" href="styles.css?v=53">
 </head>
 <body>
 
@@ -881,22 +881,24 @@
           <a class="btn btn--solid" href="https://www.imageworkscreative.com/web-design-services/website-evolution-plan">Explore Our Website Evolution Service<svg class="icon" width="15" height="15" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
-      <!-- the service as one loop: the four things that feed it stand on the
-           ring. The full sentence from the copy is the drawing's label -->
-      <div class="evo-loop reveal">
-        <svg class="art art--loop" viewBox="0 0 420 244" role="img" aria-label="Our Website Evolution service combines website analytics, customer behavior, professional insights, and AI-assisted production to continuously improve your website's design, content, usability, conversions, functionality, SEO, and AI search visibility.">
-          <circle cx="210" cy="122" r="90.5" stroke="#80c34a" stroke-width="4"/>
-          <path d="m206 23 10 8.5-10 8.5M214 204l-10 8.5 10 8.5" stroke="#80c34a" stroke-width="4"/>
-          <circle class="evo-dot" cx="119.5" cy="122" r="7" fill="#143c66"/>
-          <circle cx="146" cy="58" r="27" fill="#e4edf7"/><use href="#i-chart" x="133" y="45" width="26" height="26" color="#1266b5"/>
-          <text x="110" y="54" text-anchor="end">Website<tspan x="110" dy="20">analytics</tspan></text>
-          <circle cx="274" cy="58" r="27" fill="#e4edf7"/><use href="#i-cursor" x="261" y="45" width="26" height="26" color="#1266b5"/>
-          <text x="310" y="54" text-anchor="start">Customer<tspan x="310" dy="20">behavior</tspan></text>
-          <circle cx="274" cy="186" r="27" fill="#e4edf7"/><use href="#i-bulb" x="261" y="173" width="26" height="26" color="#1266b5"/>
-          <text x="310" y="182" text-anchor="start">Professional<tspan x="310" dy="20">insights</tspan></text>
-          <circle cx="146" cy="186" r="27" fill="#e4edf7"/><use href="#i-spark" x="133" y="173" width="26" height="26" color="#1266b5"/>
-          <text x="110" y="182" text-anchor="end">AI-assisted<tspan x="110" dy="20">production</tspan></text>
-          <text class="evo-name" x="210" y="117" text-anchor="middle">Website<tspan x="210" dy="22">Evolution</tspan></text>
+      <!-- built once, it keeps growing: the page is the ground, and each thing
+           the service combines is a leaf. The full sentence from the copy is
+           the drawing's label -->
+      <div class="evo-grow reveal">
+        <svg class="art art--grow" viewBox="0 0 420 350" role="img" aria-label="Our Website Evolution service combines website analytics, customer behavior, professional insights, and AI-assisted production to continuously improve your website's design, content, usability, conversions, functionality, SEO, and AI search visibility.">
+          <path class="evo-stem" pathLength="100" d="M210 262C203 214 217 176 210 130S206 74 210 46" stroke="#5c9a2e" stroke-width="5"/>
+          <g transform="translate(210 222)"><g class="evo-leaf evo-l1"><path d="M0 0C-10-34 -46-48 -84-40C-76-6 -38 14 0 0z" fill="#5c9a2e"/><use href="#i-chart" x="-54" y="-30" width="22" height="22" color="#fff"/></g></g>
+          <text x="114" y="188" text-anchor="end">Website<tspan x="114" dy="21">analytics</tspan></text>
+          <g transform="translate(210 188)"><g class="evo-leaf evo-l2"><path d="M0 0C10-34 46-48 84-40C76-6 38 14 0 0z" fill="#80c34a"/><use href="#i-cursor" x="32" y="-30" width="22" height="22" color="#fff"/></g></g>
+          <text x="306" y="154" text-anchor="start">Customer<tspan x="306" dy="21">behavior</tspan></text>
+          <g transform="translate(210 142)"><g class="evo-leaf evo-l3"><path d="M0 0C-10-34 -46-48 -84-40C-76-6 -38 14 0 0z" fill="#80c34a"/><use href="#i-bulb" x="-54" y="-30" width="22" height="22" color="#fff"/></g></g>
+          <text x="114" y="108" text-anchor="end">Professional<tspan x="114" dy="21">insights</tspan></text>
+          <g transform="translate(210 108)"><g class="evo-leaf evo-l4"><path d="M0 0C10-34 46-48 84-40C76-6 38 14 0 0z" fill="#5c9a2e"/><use href="#i-spark" x="32" y="-30" width="22" height="22" color="#fff"/></g></g>
+          <text x="306" y="74" text-anchor="start">AI-assisted<tspan x="306" dy="21">production</tspan></text>
+          <g transform="translate(210 48)"><g class="evo-leaf evo-l5"><path d="M0 0C-22-4-30-20-28-38-10-34 0-20 0 0z" fill="#5c9a2e"/><path d="M0 0C22-4 30-20 28-38 10-34 0-20 0 0z" fill="#80c34a"/></g></g>
+          <path class="art-box" d="M100 260h220v86H100z"/><path d="M100 260h220v20H100z" fill="#143c66"/>
+          <circle cx="113" cy="270" r="3" fill="#fff"/><circle cx="124" cy="270" r="3" fill="#fff" opacity=".6"/><circle cx="135" cy="270" r="3" fill="#fff" opacity=".6"/>
+          <path d="M116 296h92v9h-92z" fill="#143c66"/><path d="M116 313h68v5h-68zM116 323h54v5h-54z" fill="#d3e5fa"/><path d="M232 296h72v34h-72z" fill="#e4edf7"/>
         </svg>
         <p>Continuously improve your website.</p>
       </div>
@@ -1038,6 +1040,6 @@
 
 </main>
 
-<script src="script.js?v=52" defer></script>
+<script src="script.js?v=53" defer></script>
 </body>
 </html>
