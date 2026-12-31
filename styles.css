@@ -16,10 +16,11 @@
    The face, the tokens and every component still on the page are untouched,
    so the block can still be diffed against the pages it came from.
 
-   PART TWO — this page's own block, from line ~790, also in document order:
-   type scale, hero, answer plate, before/after, process, scope, platform,
-   FAQ, the breakpoints this page has to restate, and the pieces the
-   December copy added.
+   PART TWO — this page's own block: type scale, hero, before/after, scope
+   rows and FAQ, then "The December copy", which sets the widths and holds
+   the sections in document order: the drawings, the advantages, the process
+   line, scope, technology and website evolution. The narrow breakpoints and
+   the 4K/5K scale close the file.
 
    Single light theme. No dark mode — the brand commits to one visual world.
    ========================================================================== */
@@ -37,31 +38,23 @@
 
   /* ---- brand, taken verbatim from the home stylesheet ---- */
   --navy: #143c66;
-  --navy-deep: #0a2c4d;
   --blue: #1266b5;
-  --blue-bright: #1e6bb0;
   --green: #80c34a;
   --green-ink: #5c9a2e;          /* the home's green for text and links */
   --ink: #1f2b3e;                /* body copy */
   --muted: #5a6b82;
   --faint: #7d8ea1;
-  --nav-ink: #3d464d;
 
   /* ---- surfaces ---- */
   --white: #ffffff;
   --band-tint: #f2f5f9;
-  --band-tint-warm: #f1f3f6;
   --card-top: #ffffff;
   --card-bottom: #fcfdff;
   --border: #e3eaf3;
   --border-soft: #eef2f7;
-  --chip-blue: #c1daff;
-  --chip-green: #eaf6dd;
   --chip-navy: rgba(24, 73, 125, .14);
   --tint-green: #eef6e6;
   --tint-blue: #e5edf7;
-  --danger-soft: #fbe9e9;
-  --danger-ink: #b23b3b;
   /* Neutral pair for the shortcut column: 5.3:1, so the 10px uppercase tag
      still clears AA. */
   --grey-soft: #e8edf4;
@@ -74,7 +67,6 @@
   --r: 2px;
 
   --shadow-card: 0 1px 3px rgba(20, 40, 80, .08), 0 14px 34px rgba(20, 40, 80, .1);
-  --shadow-flat: 0 1px 3px rgba(20, 40, 80, .07);
   --shadow-lift: 0 4px 12px rgba(20, 40, 80, .18);
   --ring: 0 0 0 3px rgba(128, 195, 74, .5), 0 0 0 1px rgba(20, 60, 102, .55);
 
@@ -89,9 +81,7 @@
   --step--1: clamp(12.5px, .18vw + 12px, 13.5px);
   --step-0: clamp(15.5px, .25vw + 15px, 17px);
   --step-1: clamp(16.5px, .4vw + 15.5px, 18px);
-  --step-2: clamp(19px, .9vw + 17px, 23px);
   --step-3: clamp(28px, 2.6vw + 18px, 44px);
-  --step-4: clamp(34px, 3vw + 20px, 46px);
 
   --ease: cubic-bezier(.16, .84, .44, 1);
 }
@@ -257,7 +247,6 @@ a { color: inherit; }
   letter-spacing: -.018em;
   max-width: 21ch;
 }
-.sec-title--wide { max-width: 27ch; }
 .sec-title em { font-style: normal; color: var(--green-ink); }
 .band--cta .sec-title em { color: var(--green); }
 
@@ -328,39 +317,7 @@ a { color: inherit; }
 
 .btn-row { display: flex; flex-wrap: wrap; gap: 14px; }
 
-.arrow-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  /* it stands on its own line rather than inside a sentence, so it is a target
-     and not a word — 15px of text alone came to 23px of height */
-  padding-block: 5px;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--blue);
-  text-decoration: none;
-}
-.arrow-link .arrow { transition: transform .25s var(--ease); }
-.arrow-link:hover .arrow { transform: translateX(5px); }
-.arrow-link--green { color: var(--green-ink); }
-
-/* "Ready to discuss your project?" repeats seven times in the copy. One quiet
-   rail keeps the repetition reading as rhythm instead of clutter. */
-
 .icon { flex: none; }
-
-/* The home's 22px tinted circle, used wherever a check appears. */
-.chip {
-  inline-size: 22px;
-  block-size: 22px;
-  border-radius: 50%;
-  background: var(--chip-green);
-  color: var(--green-ink);
-  display: grid;
-  place-items: center;
-  flex: none;
-}
-.chip svg { inline-size: 12px; block-size: 12px; }
 
 /* --------------------------------------------------------------------------
    HERO — same construction as the home's, inverted to a light ground
@@ -619,16 +576,16 @@ a { color: inherit; }
 
 .cms-body { display: flex; flex-direction: column; gap: 5px; }
 .cms-body dt {
-  font-size: var(--step-1);
-  font-weight: 800;
+  font-size: var(--ai-h3);
+  font-weight: 700;
   color: var(--navy);
-  letter-spacing: -.01em;
+  letter-spacing: -.3px;
   transition: transform .35s var(--ease);
 }
 .cms-row:hover .cms-body dt { transform: translateX(4px); }
 .cms-body dd {
-  font-size: 15px;
-  line-height: 1.65;
+  font-size: var(--ai-body);
+  line-height: 1.6;
   color: var(--muted);
 }
 
@@ -675,7 +632,6 @@ a { color: inherit; }
 }
 
 
-
 /* ==========================================================================
    ImageWorks Creative — AI Website Design
    Page additions only. Everything above is the shared Custom Web Design
@@ -707,23 +663,13 @@ a { color: inherit; }
   text-wrap: balance;
 }
 .sec-title { font-size: clamp(26px, 3vw, 38px); line-height: 1.15; letter-spacing: -.5px; }
-.lead { font-size: 18px; line-height: 1.75; max-width: 720px; }
-.cms-body dt { font-size: 20px; letter-spacing: -.3px; }
-.cms-body dd { font-size: 18px; line-height: 1.7; }
-.arrow-link { font-size: 14px; }
 .btn { font-size: 15px; }
-
 
 
 /* --------------------------------------------------------------------------
    HERO
-   One tile beside the copy: the same page twice, grey until somebody works
-   on it and in colour once somebody has, and the label says which one you
-   are looking at. It used to be four — the prompt, the variants it comes
-   back with, the pass — and the client did not follow it. This is the one
-   beat a visitor gets without being told: AI made it, a person made it good.
-
-   The graphic column is flush to the shell's right edge; below 1060px it
+   The copy, and beside it the drawing that directs itself. The graphic
+   column is flush to the shell's right edge; below 1060px it
    drops under the copy instead.
    -------------------------------------------------------------------------- */
 .ai-hero {
@@ -784,9 +730,10 @@ a { color: inherit; }
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(230px, 25%, 310px);
   gap: clamp(22px, 2.8vw, 46px);
-  align-items: start;
+  /* the readings stand at the middle of the window */
+  align-items: center;
   width: 100%;
-  margin-top: 8px;
+  margin-top: 14px;
 }
 
 .ba-stage {
@@ -938,7 +885,7 @@ a { color: inherit; }
   font-weight: 800;
   letter-spacing: .16em;
   text-transform: uppercase;
-  line-height: 1;
+  line-height: 1.35;
   padding: 9px 12px;
   border-radius: var(--r);
   cursor: pointer;
@@ -973,7 +920,7 @@ a { color: inherit; }
    other drops back. Dimmed rather than hidden — both stay legible, because
    the argument is the pair of them. */
 .compare-note {
-  font-size: 15.5px;
+  font-size: var(--ai-body);
   line-height: 1.7;
   color: var(--faint);
   padding-left: 16px;
@@ -1500,8 +1447,9 @@ a { color: inherit; }
      a real control at well under the 24px-plus a finger needs — and they are
      the only way to reach either end of the wipe without dragging. */
   .ba-tag { font-size: 10.5px; padding: 15px 12px; }
-  .compare-note { font-size: 15px; }
 }
+/* the same reach on a tablet, where the screen is wide but it is still a finger */
+@media (pointer: coarse) { .ba-tag { padding-block: 15px; } }
 
 /* Below the width its own window can carry them, each drawing drops what does
    not fit — the way a real narrow layout would, and the way the refined one
@@ -1524,12 +1472,7 @@ a { color: inherit; }
    -------------------------------------------------------------------------- */
 .spec-row { align-items: center; }
 .spec-body { flex: 1; }
-/* The titles without the weight the shared list gives them. At 800 the eye
-   went to the three names and not to what they say; at 500 and one size up
-   from the copy they are still the first thing read, by colour and by
-   position, without being the loudest. */
-.spec-body dt { font-size: 19px; font-weight: 500; }
-.spec-body dd { font-size: 16px; }
+
 /* --------------------------------------------------------------------------
    FAQ
    Lifted whole from Custom Web Design
@@ -1609,7 +1552,7 @@ a { color: inherit; }
 
 .faq-answer {
   padding: 0 26px 28px;
-  font-size: var(--step-0);
+  font-size: var(--ai-body);
   line-height: 1.75;
   color: var(--muted);
 }
@@ -1644,14 +1587,6 @@ a { color: inherit; }
 }
 
 /* --------------------------------------------------------------------------
-   RESPONSIVE
-   The shared system carries its own breakpoints, but they are declared above
-   this block — and a later rule of equal specificity wins whatever media the
-   earlier one was written under. Anything this page re-declares therefore has
-   to restate the collapse itself.
-   -------------------------------------------------------------------------- */
-
-/* --------------------------------------------------------------------------
    THE DECEMBER COPY — widths, sizes and drawings
    Set to what the current ImageWorks pages do (Custom Web Design, Website
    Evolution, We Make Websites Better), measured on the live pages. There are
@@ -1679,8 +1614,7 @@ a { color: inherit; }
   align-items: center;
 }
 
-.lead { font-size: var(--ai-lead); max-width: 640px; }
-.hero-sub { font-size: 18px; }
+.lead { font-size: var(--ai-lead); line-height: 1.75; max-width: 640px; }
 .stack .btn-row { margin-top: 10px; }
 
 /* a heading in two sentences turns where the second one starts */
@@ -1739,10 +1673,6 @@ a { color: inherit; }
 .band--deep .compare-note.is-active strong { color: #fff; }
 .band--deep .compare-note[data-ba-side="before"].is-active { border-left-color: rgba(226, 238, 252, .6); }
 .band--deep .ba-tag:not(.is-active) { color: rgba(226, 238, 252, .8); }
-.ba-tag { line-height: 1.35; }
-.compare-note { font-size: var(--ai-body); }
-/* the readings stand at the middle of the window */
-.ba { align-items: center; margin-top: 14px; }
 
 /* the two credentials under a call */
 .trust {
@@ -1781,7 +1711,9 @@ a { color: inherit; }
   margin-bottom: 18px;
   background: var(--green);
 }
-.direction {
+/* copy on the left, a card beside it. The card sits between the copy and the
+   call in the source, so one column on a phone reads the way it was written. */
+.direction, .scope {
   display: grid;
   grid-template-columns: minmax(0, 560px) minmax(0, 520px);
   grid-template-rows: auto 1fr;
@@ -2065,21 +1997,8 @@ a { color: inherit; }
   .process-item[open]::details-content { block-size: auto; }
 }
 
-/* ---- scope: the case and the call on the left, the three tiers beside them.
-   The source order stays case, tiers, call, so one column on a phone still
-   reads the way the copy was written. ---- */
-.scope {
-  display: grid;
-  grid-template-columns: minmax(0, 560px) minmax(0, 520px);
-  grid-template-rows: auto 1fr;
-  justify-content: space-between;
-  column-gap: clamp(36px, 5vw, 72px);
-  row-gap: 20px;
-  align-items: start;
-}
+/* ---- scope: the three tiers, beside the case ---- */
 .scope > .cms-list { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
-.spec-body dt { font-size: var(--ai-h3); font-weight: 700; }
-.spec-body dd { font-size: var(--ai-body); line-height: 1.6; }
 
 /* ---- technology: the two platforms, side by side ---- */
 .stack > .tech {
@@ -2129,8 +2048,6 @@ a { color: inherit; }
 @keyframes evo-land { from { opacity: 0; transform: translateY(-46px); } }
 @keyframes evo-hover { to { transform: translateY(-5px); } }
 
-.faq-answer { font-size: var(--ai-body); }
-
 @media (max-width: 900px) {
   .split { grid-template-columns: 1fr; }
   .scope, .direction { grid-template-columns: 1fr; grid-template-rows: none; row-gap: 28px; }
@@ -2143,6 +2060,12 @@ a { color: inherit; }
 @media (max-width: 760px) {
   .stack > .tech { grid-template-columns: 1fr; }
 }
+
+/* A 4K or 5K screen running unscaled leaves the 1180 shell a stamp in the
+   middle. The whole page is magnified there, so every proportion holds. Those
+   screens at their usual 150-200% report a normal width and never get here. */
+@media (min-width: 3000px) { main { zoom: 1.6; } }
+@media (min-width: 4400px) { main { zoom: 2.1; } }
 
 /* the symbol sheet is never drawn, only referenced */
 .icon-defs { position: absolute; }
