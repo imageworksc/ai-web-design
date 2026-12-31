@@ -2099,7 +2099,7 @@ a { color: inherit; }
 .tech-card h3 { font-size: 22px; letter-spacing: -.015em; color: var(--navy); }
 .tech-card p { margin-top: 10px; font-size: var(--ai-body); line-height: 1.7; color: var(--muted); }
 
-/* ---- website evolution: a page, and the layers that keep landing on it ---- */
+/* ---- website evolution: the layers that make the page, and the page on top ---- */
 .evo-stack p {
   margin-top: 16px;
   font-size: var(--ai-lead);
@@ -2110,7 +2110,8 @@ a { color: inherit; }
 .art--stack { display: block; }
 .art--stack text { font-size: 16px; }
 .evo-rise { stroke-dasharray: 3 7; }
-/* the layers land one by one, then hover; the lines run up from the page */
+/* the layers land one by one, the page last, then they hover; the lines run
+   up into the page */
 @media (prefers-reduced-motion: no-preference) {
   .evo-rise { animation: evo-rise 1.2s linear infinite; }
   [data-anim="on"] .reveal:not(.is-revealed) .evo-layer { opacity: 0; }
@@ -2123,6 +2124,7 @@ a { color: inherit; }
 .evo-l2 { --at: .6s; }
 .evo-l3 { --at: .9s; }
 .evo-l4 { --at: 1.2s; }
+.evo-l5 { --at: 1.6s; }
 @keyframes evo-rise { to { stroke-dashoffset: -10; } }
 @keyframes evo-land { from { opacity: 0; transform: translateY(-46px); } }
 @keyframes evo-hover { to { transform: translateY(-5px); } }
