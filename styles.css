@@ -2099,19 +2099,12 @@ a { color: inherit; }
 .tech-card h3 { font-size: 22px; letter-spacing: -.015em; color: var(--navy); }
 .tech-card p { margin-top: 10px; font-size: var(--ai-body); line-height: 1.7; color: var(--muted); }
 
-/* ---- website evolution: one loop, and the line it keeps improving ---- */
-.evo-card {
-  padding: clamp(26px, 2.8vw, 36px) clamp(18px, 2.4vw, 32px);
-  border-radius: var(--r);
-  background: var(--tint-blue);
-}
-.evo-card p {
-  max-width: 40ch;
-  margin: 26px auto 0;
-  font-size: var(--ai-body);
-  line-height: 1.65;
+/* ---- website evolution: one loop, on open ground ---- */
+.evo-loop p {
+  margin-top: 22px;
+  font-size: var(--ai-lead);
+  font-weight: 600;
   text-align: center;
-  text-wrap: balance;
   color: var(--muted);
 }
 .art--loop { display: block; }
