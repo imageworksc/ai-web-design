@@ -281,7 +281,7 @@
      holding a ten-minute-old stylesheet renders new markup against old rules
      — which looks like nothing changed, or worse, like the page is broken. A
      name it has never fetched cannot be answered from cache. -->
-<link rel="stylesheet" href="styles.css?v=48">
+<link rel="stylesheet" href="styles.css?v=49">
 </head>
 <body>
 
@@ -337,8 +337,7 @@
     <symbol id="i-bolt" viewBox="0 0 24 24">
       <path d="M13.4 2.8 5.8 13.4h5.3L10.6 21.2l7.6-10.6h-5.3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
-    <!-- the page a model returns, and the same page after a designer: one pair
-         of drawings, used by every band that makes that argument -->
+    <!-- the page a model returns, used by the hero and by "That's So AI" -->
     <symbol id="p-plain" viewBox="0 0 372 248">
       <path d="M0 0h372v248H0z" fill="#fff"/><path d="M0 0h372v28H0z" fill="#f4f7fb"/>
       <path d="M14 11h6v6h-6zM26 11h6v6h-6zM38 11h6v6h-6z" fill="#cdd7e3"/><path d="M60 10h200v8H60z" fill="#e6ecf3"/>
@@ -346,17 +345,6 @@
       <path d="M106 72h160v11H106zM134 89h104v11H134zM154 126h64v16h-64z" fill="#cdd7e3"/><path d="M138 109h96v4h-96z" fill="#e1e8f0"/>
       <path d="M20 168h104v62H20zM134 168h104v62H134zM248 168h104v62H248z" fill="#eef2f7"/>
       <path d="M44 198h56v5H44zM158 198h56v5h-56zM272 198h56v5h-56zM36 210h72v4H36zM150 210h72v4h-72zM264 210h72v4h-72z" fill="#d9e2ec"/>
-    </symbol>
-    <symbol id="p-custom" viewBox="0 0 372 248">
-      <path d="M0 0h372v248H0z" fill="#fff"/><path d="M0 0h372v28H0z" fill="#f4f7fb"/><path d="M0 0h372v3H0z" fill="#80c34a"/>
-      <circle cx="17" cy="14" r="3" fill="#143c66"/><circle cx="29" cy="14" r="3" fill="#1266b5"/><circle cx="41" cy="14" r="3" fill="#80c34a"/><path d="M60 10h200v8H60z" fill="#e6ecf3"/>
-      <path d="M20 42h34v8H20zM20 73h150v9H20z" fill="#33597f"/><path d="M64 44h16v4H64zM86 44h16v4H86zM108 44h16v4h-16zM20 109h124v4H20zM20 118h92v4H20z" fill="#d3e5fa"/>
-      <path d="M20 90h104v9H20zM318 42h34v8h-34zM20 136h66v18H20z" fill="#80c34a"/>
-      <path d="M198 66h154v88H198z" fill="url(#art-blue)"/><circle cx="228" cy="90" r="8" fill="#fff" opacity=".85"/>
-      <path d="M198 154v-14c34-24 62-6 92-18s42-34 62-36v68z" fill="#80c34a"/><path d="M222 154c30-28 70-6 130-34v34z" fill="#a3d67a"/>
-      <path d="M20 168h104v62H20zM134 168h104v62H134zM248 168h104v62H248z" fill="#fff" stroke="#e3eaf3"/>
-      <circle cx="36" cy="184" r="5" fill="#80c34a"/><circle cx="150" cy="184" r="5" fill="#1266b5"/><circle cx="264" cy="184" r="5" fill="#143c66"/>
-      <path d="M30 198h64v4H30zM144 198h64v4h-64zM258 198h64v4h-64z" fill="#8fa9c4"/><path d="M30 208h84v4H30zM144 208h84v4h-84zM258 208h84v4h-84z" fill="#dde5ef"/>
     </symbol>
     <clipPath id="hp-frame"><path d="M198 66h154v88H198z"/></clipPath>
     <linearGradient id="art-blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4a94d8"/><stop offset="1" stop-color="#1f62a5"/></linearGradient>
@@ -379,14 +367,8 @@
     <symbol id="s-review" viewBox="0 0 24 24">
       <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4.5 5.6v5.6c0 4.8 3.2 8.4 7.5 10.3 4.3-1.9 7.5-5.5 7.5-10.3V5.6z"/><path d="m8.4 12 2.6 2.6 4.8-5.2"/></g>
     </symbol>
-    <symbol id="i-coins" viewBox="0 0 24 24">
-      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6.4" rx="7.6" ry="3.2"/><path d="M4.4 6.4V12c0 1.8 3.4 3.2 7.6 3.2s7.6-1.4 7.6-3.2V6.4M4.4 12v5.6c0 1.8 3.4 3.2 7.6 3.2s7.6-1.4 7.6-3.2V12"/></g>
-    </symbol>
-    <symbol id="i-search" viewBox="0 0 24 24">
-      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="6.8"/><path d="m15.6 15.6 5 5"/></g>
-    </symbol>
-    <symbol id="i-sliders" viewBox="0 0 24 24">
-      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7h7M15.5 7h5M3.5 17h5M13.5 17h7"/><circle cx="13" cy="7" r="2.5"/><circle cx="11" cy="17" r="2.5"/></g>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m5.5 12.5 4.3 4.3 8.7-9.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
     <symbol id="i-layers" viewBox="0 0 24 24">
       <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -663,10 +645,10 @@
         <div class="ba-notes">
           <p class="compare-note is-active" data-ba-side="before">Fast and functional, but generic. Predictable layouts, uninspired typography, and little brand differentiation.</p>
           <p class="compare-note is-active" data-ba-side="after"><strong>Distinctive branding, intentional design,</strong> stronger messaging, and a better customer experience.</p>
-          <div class="btn-row">
-            <a class="btn btn--solid" href="https://www.imageworkscreative.com/portfolio">Explore Our Website Designs<svg class="icon" width="15" height="15" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </div>
         </div>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--solid" href="https://www.imageworkscreative.com/portfolio">Explore Our Website Designs<svg class="icon" width="15" height="15" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
 
     </div>
@@ -674,44 +656,46 @@
 
   <!-- 6 · ADVANTAGES ------------------------------------------------------ -->
   <section class="band" aria-labelledby="adv-title">
-    <div class="wrap stack">
-      <h2 class="sec-title reveal" id="adv-title">The Advantages of Professional AI Website Design</h2>
-      <p class="lead reveal">With the right team directing it, AI offers significant advantages for businesses building a new website or improving an existing one.</p>
+    <div class="wrap side">
+      <div class="side-head stack reveal">
+        <h2 class="sec-title" id="adv-title">The Advantages of Professional AI Website Design</h2>
+        <p class="lead">With the right team directing it, AI offers significant advantages for businesses building a new website or improving an existing one.</p>
+        <div class="btn-row">
+          <a class="btn btn--quiet" href="#start">Let's Talk About Your Website</a>
+        </div>
+      </div>
       <ul class="adv reveal">
         <li>
-          <span class="cms-icon"><svg aria-hidden="true"><use href="#i-coins"/></svg></span>
+          <span class="adv-check"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
           <h3>Lower Production Costs</h3>
           <p>Spend less on routine production and more on the creative and strategic improvements that matter to your business.</p>
         </li>
         <li>
-          <span class="cms-icon"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span>
+          <span class="adv-check"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
           <h3>Faster Website Development</h3>
           <p>Accelerate wireframing, prototyping, development, and revisions without sacrificing professional oversight.</p>
         </li>
         <li>
-          <span class="cms-icon"><svg aria-hidden="true"><use href="#i-palette"/></svg></span>
+          <span class="adv-check"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
           <h3>Stronger Brand Presentation</h3>
           <p>Stand apart from competitors with professional design, distinctive branding, and more compelling messaging.</p>
         </li>
         <li>
-          <span class="cms-icon"><svg aria-hidden="true"><use href="#i-compass"/></svg></span>
+          <span class="adv-check"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
           <h3>Better Customer Experiences</h3>
           <p>Make it easier for customers to find information, understand your value, trust your business, and take action.</p>
         </li>
         <li>
-          <span class="cms-icon"><svg aria-hidden="true"><use href="#i-search"/></svg></span>
+          <span class="adv-check"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
           <h3>Built for SEO &amp; AI Search</h3>
           <p>Develop your website's content, navigation, and structure around how potential customers discover and research businesses today.</p>
         </li>
         <li>
-          <span class="cms-icon"><svg aria-hidden="true"><use href="#i-sliders"/></svg></span>
+          <span class="adv-check"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
           <h3>Greater Control Over Your Investment</h3>
           <p>Choose how far to take your website's creative design, content, customization, and functionality.</p>
         </li>
       </ul>
-      <div class="btn-row reveal">
-        <a class="btn btn--quiet" href="#start">Let's Talk About Your Website</a>
-      </div>
     </div>
   </section>
 
@@ -875,23 +859,11 @@
         <h2 class="sec-title sec-title--turn" id="evo-title">Build Your Website Once. <em>Improve It Forever.</em></h2>
         <p class="lead">Your website is your most important digital brand asset. It should evolve alongside your business, your customers, and the way people search.</p>
         <p class="lead"><strong>Stop thinking of your website as a project with an expiration date. Build it right, support it properly, and make it better over time.</strong></p>
+      </div>
+      <div class="evo-card reveal">
         <p class="lead">Our Website Evolution service combines website analytics, customer behavior, professional insights, and AI-assisted production to continuously improve your website's design, content, usability, conversions, functionality, SEO, and AI search visibility.</p>
         <a class="arrow-link arrow-link--green" href="https://www.imageworkscreative.com/web-design-services/website-evolution-plan">Explore Our Website Evolution Service <svg class="arrow icon" width="15" height="15" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
-      <!-- the page as launched, and where steady work takes it -->
-      <svg class="art reveal art--evo" viewBox="0 -20 460 320" aria-hidden="true" focusable="false">
-        <path d="M20 290c60-6 90-34 140-62s60-62 110-84 90-28 170-30v178z" fill="#80c34a" opacity=".12"/>
-        <path d="M20 292h420" stroke="#d3deea" stroke-width="2"/><path d="M20 284c140-2 280-4 420-10" stroke="#b4c4d6" stroke-width="2" stroke-dasharray="6 7"/>
-        <path class="art-run art-run--thick" pathLength="100" d="M20 290c60-6 90-34 140-62s60-62 110-84 90-28 170-30"/>
-        <circle cx="84" cy="272" r="8" fill="#fff" stroke="#80c34a" stroke-width="4"/>
-        <circle cx="172" cy="220" r="8" fill="#fff" stroke="#80c34a" stroke-width="4"/>
-        <circle cx="262" cy="148" r="8" fill="#fff" stroke="#80c34a" stroke-width="4"/>
-        <path class="art-box" d="M28 214h82v34h-82z"/><text x="69.0" y="236" text-anchor="middle">Design</text>
-        <path class="art-box" d="M98 158h88v34h-88z"/><text x="142.0" y="180" text-anchor="middle">Content</text>
-        <path class="art-box" d="M160 92h96v34h-96z"/><text x="208.0" y="114" text-anchor="middle">Usability</text>
-        <use href="#p-custom" class="art-card" x="290" y="-14" width="158" height="105.3"/>
-        <circle cx="440" cy="114" r="18" fill="#80c34a" opacity=".22"/><circle cx="440" cy="114" r="10" fill="#80c34a"/>
-      </svg>
     </div>
   </section>
 
@@ -1030,6 +1002,6 @@
 
 </main>
 
-<script src="script.js?v=48" defer></script>
+<script src="script.js?v=49" defer></script>
 </body>
 </html>

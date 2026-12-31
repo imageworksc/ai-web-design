@@ -1741,10 +1741,8 @@ a { color: inherit; }
 .band--deep .ba-tag:not(.is-active) { color: rgba(226, 238, 252, .8); }
 .ba-tag { line-height: 1.35; }
 .compare-note { font-size: var(--ai-body); }
-/* the readings stand at the middle of the window, with the call under them,
-   instead of leaving the column empty below its first two paragraphs */
+/* the readings stand at the middle of the window */
 .ba { align-items: center; margin-top: 14px; }
-.ba-notes .btn { inline-size: 100%; padding-inline: 14px; }
 
 /* the two credentials under a call */
 .trust {
@@ -1833,11 +1831,9 @@ a { color: inherit; }
 .art-box { fill: #fff; }
 .art-dash { stroke: #9db4cd; stroke-dasharray: 5 6; }
 .art-run { stroke: var(--green); stroke-width: 2.5; }
-.art-run--thick { stroke-width: 5; }
 
 .art--react text { font-size: 24px; font-weight: 800; letter-spacing: -.02em; }
 
-/* the lines are drawn in once, when the band is read */
 @media (prefers-reduced-motion: no-preference) {
   /* the reaction arrives after the page does */
   .react { transform-box: fill-box; }
@@ -1846,8 +1842,6 @@ a { color: inherit; }
   [data-anim="on"] .art--react:not(.is-revealed) .react { opacity: 0; }
   .art--react.is-revealed .react { animation: react-pop .5s cubic-bezier(.3, 1.5, .5, 1) .5s both; }
   .art--react.is-revealed .react--face { animation-delay: .85s; }
-  [data-anim="on"] .art.reveal .art-run { stroke-dasharray: 100; stroke-dashoffset: 100; }
-  [data-anim="on"] .art.is-revealed .art-run { animation: art-draw 1.3s var(--ease) .25s forwards; }
 }
 
 /* ---- the hero drawing: built once, then directed on a 12s round ---- */
@@ -1926,19 +1920,37 @@ a { color: inherit; }
   94% { transform: translate(180px, 288px) scale(.82); }
   97%, 100% { transform: translate(180px, 288px); }
 }
-@keyframes art-draw { to { stroke-dashoffset: 0; } }
 
-/* ---- the advantages: an icon over each, on open ground ---- */
-.stack > .adv {
+/* ---- the advantages: the heading holds on the left while the ruled list
+   runs beside it ---- */
+.side {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(32px, 3.4vw, 44px) clamp(24px, 2.8vw, 36px);
-  width: 100%;
-  margin-block: 18px 12px;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: clamp(36px, 6vw, 80px);
+  align-items: start;
 }
-.adv .cms-icon { margin-bottom: 16px; }
-.adv h3 { font-size: var(--ai-h3); letter-spacing: -.015em; line-height: 1.3; }
-.adv p { margin-top: 8px; font-size: var(--ai-body); line-height: 1.65; color: var(--muted); }
+.side-head { position: sticky; top: 40px; }
+.adv { border-top: 1px solid var(--border); }
+.adv li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  column-gap: 18px;
+  padding-block: 24px;
+  border-bottom: 1px solid var(--border);
+}
+.adv-check {
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  inline-size: 28px;
+  block-size: 28px;
+  border-radius: 50%;
+  background: var(--tint-green);
+  color: var(--green-ink);
+}
+.adv-check svg { inline-size: 15px; block-size: 15px; }
+.adv h3 { font-size: var(--ai-h3); letter-spacing: -.015em; line-height: 1.45; }
+.adv p { grid-column: 2; margin-top: 4px; font-size: var(--ai-body); line-height: 1.7; color: var(--muted); }
 
 /* --------------------------------------------------------------------------
    THE PROCESS LINE — from Custom Web Design, as it stands there
@@ -2096,7 +2108,8 @@ a { color: inherit; }
 .tech-card h3 { font-size: 22px; letter-spacing: -.015em; color: var(--navy); }
 .tech-card p { margin-top: 10px; font-size: var(--ai-body); line-height: 1.7; color: var(--muted); }
 
-#evolution .arrow-link { font-size: var(--ai-body); }
+.evo-card { padding: clamp(28px, 3.2vw, 44px); border-radius: var(--r); background: var(--tint-blue); }
+.evo-card .arrow-link { margin-top: 22px; font-size: var(--ai-lead); }
 
 .faq-answer { font-size: var(--ai-body); }
 
@@ -2106,13 +2119,11 @@ a { color: inherit; }
   .scope > .cms-list, .direction > .pull { grid-column: auto; grid-row: auto; }
   .art--hero { max-inline-size: 490px; margin-inline: auto; }
   .split > .art { max-inline-size: 460px; margin-inline: auto; }
-  .stack > .adv { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .side { grid-template-columns: 1fr; }
+  .side-head { position: static; }
 }
 @media (max-width: 760px) {
   .stack > .tech { grid-template-columns: 1fr; }
-}
-@media (max-width: 560px) {
-  .stack > .adv { grid-template-columns: 1fr; }
 }
 
 /* the symbol sheet is never drawn, only referenced */
