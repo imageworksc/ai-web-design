@@ -1792,17 +1792,22 @@ a { color: inherit; }
   row-gap: 20px;
   align-items: start;
 }
-/* the quote is the second column, so it is set large enough to hold it */
+/* the quote is the second column: the card gives it the weight, so the type
+   stays close to the copy beside it */
 .direction > .pull {
   grid-column: 2;
   grid-row: 1 / span 2;
   align-self: center;
-  padding-left: clamp(22px, 2.6vw, 36px);
-  border-left: 3px solid var(--green);
+  padding: clamp(26px, 2.8vw, 36px);
+  border-radius: var(--r);
+  border-top: 3px solid var(--green);
+  background: linear-gradient(180deg, var(--card-top), var(--card-bottom));
+  box-shadow: var(--shadow-card);
 }
+.pull .cms-icon { margin-bottom: 18px; }
 .pull blockquote {
   text-wrap: balance;
-  font-size: clamp(21px, 2.3vw, 30px);
+  font-size: 20px;
   font-style: italic;
   font-weight: 700;
   line-height: 1.4;
