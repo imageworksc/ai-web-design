@@ -281,7 +281,7 @@
      holding a ten-minute-old stylesheet renders new markup against old rules
      — which looks like nothing changed, or worse, like the page is broken. A
      name it has never fetched cannot be answered from cache. -->
-<link rel="stylesheet" href="styles.css?v=47">
+<link rel="stylesheet" href="styles.css?v=48">
 </head>
 <body>
 
@@ -489,10 +489,24 @@
   <!-- The deep bands re-point the semantic tokens, which is enough for every
        child to flip; nothing inside needs its own dark variant. -->
   <section class="band band--deep" aria-labelledby="so-ai-title">
-    <div class="wrap wrap--read statement stack reveal">
-      <h2 class="sec-title sec-title--full" id="so-ai-title"><em>“That's So AI”</em> Is NOT the Reaction You Want.</h2>
-      <p class="lead">AI fatigue is setting in. People recognize the repetitive layouts, generic imagery, and uninspired messaging. It looks lazy, feels cheap, and sends the wrong message about how much you invest in your brand.</p>
-      <p class="punch">Your website should give customers a reason to choose you, not make you look like everyone else.</p>
+    <div class="wrap split">
+      <div class="stack reveal">
+        <h2 class="sec-title" id="so-ai-title"><em>“That's So AI”</em> Is NOT the Reaction You Want.</h2>
+        <p class="lead">AI fatigue is setting in. People recognize the repetitive layouts, generic imagery, and uninspired messaging. It looks lazy, feels cheap, and sends the wrong message about how much you invest in your brand.</p>
+        <p class="punch">Your website should give customers a reason to choose you, not make you look like everyone else.</p>
+      </div>
+      <!-- the page anybody could have, and what a visitor says on seeing it -->
+      <svg class="art reveal art--react" viewBox="0 0 460 330" aria-hidden="true" focusable="false">
+        <use href="#p-plain" class="art-card" x="44" y="56" width="372" height="248"/>
+        <g class="react react--say">
+          <path class="art-box" d="M238 6h216v68H292l-22 24V74h-32z"/>
+          <text x="346" y="48" text-anchor="middle">“That's So AI”</text>
+        </g>
+        <g class="react react--face">
+          <circle cx="50" cy="280" r="40" fill="#80c34a"/>
+          <path d="M36 268v7M64 268v7M35 296h30" stroke="#fff" stroke-width="5"/>
+        </g>
+      </svg>
     </div>
   </section>
 
@@ -1016,6 +1030,6 @@
 
 </main>
 
-<script src="script.js?v=47" defer></script>
+<script src="script.js?v=48" defer></script>
 </body>
 </html>

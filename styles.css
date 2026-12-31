@@ -1679,24 +1679,6 @@ a { color: inherit; }
   align-items: center;
 }
 
-/* one statement, set in the middle of its band, with the line it lands on
-   held in a pane of its own */
-.statement { align-items: center; text-align: center; }
-.wrap--read.statement .sec-title { font-size: clamp(28px, 3.3vw, 42px); }
-.statement .sec-title em { display: block; }
-.stack.statement > .punch {
-  width: 100%;
-  max-width: none;
-  margin-top: 18px;
-  padding: clamp(22px, 2.6vw, 32px) clamp(20px, 4vw, 56px);
-  border: 1px solid var(--border);
-  border-top: 3px solid var(--green);
-  border-radius: var(--r);
-  background: rgba(255, 255, 255, .07);
-  text-wrap: balance;
-}
-.statement > .punch::before { content: none; }
-
 .lead { font-size: var(--ai-lead); max-width: 640px; }
 .hero-sub { font-size: 18px; }
 .stack .btn-row { margin-top: 10px; }
@@ -1853,8 +1835,17 @@ a { color: inherit; }
 .art-run { stroke: var(--green); stroke-width: 2.5; }
 .art-run--thick { stroke-width: 5; }
 
+.art--react text { font-size: 24px; font-weight: 800; letter-spacing: -.02em; }
+
 /* the lines are drawn in once, when the band is read */
 @media (prefers-reduced-motion: no-preference) {
+  /* the reaction arrives after the page does */
+  .react { transform-box: fill-box; }
+  .react--say { transform-origin: 15% 100%; }
+  .react--face { transform-origin: 50% 50%; }
+  [data-anim="on"] .art--react:not(.is-revealed) .react { opacity: 0; }
+  .art--react.is-revealed .react { animation: react-pop .5s cubic-bezier(.3, 1.5, .5, 1) .5s both; }
+  .art--react.is-revealed .react--face { animation-delay: .85s; }
   [data-anim="on"] .art.reveal .art-run { stroke-dasharray: 100; stroke-dashoffset: 100; }
   [data-anim="on"] .art.is-revealed .art-run { animation: art-draw 1.3s var(--ease) .25s forwards; }
 }
@@ -1896,6 +1887,7 @@ a { color: inherit; }
   .hp-ring { animation: hp-ring 12s var(--ease) 2.4s infinite; }
   .hp-cursor { animation: hp-fade .4s ease 1.9s backwards, hp-cursor 12s ease-in-out 2.4s infinite; }
 }
+@keyframes react-pop { from { opacity: 0; transform: scale(.6); } }
 @keyframes hp-fade { from { opacity: 0; } }
 @keyframes hp-in { from { opacity: 0; transform: translateY(16px); } }
 @keyframes hp-grow { from { transform: scaleX(0); } }
