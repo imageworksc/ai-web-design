@@ -2099,72 +2099,28 @@ a { color: inherit; }
 .tech-card h3 { font-size: 22px; letter-spacing: -.015em; color: var(--navy); }
 .tech-card p { margin-top: 10px; font-size: var(--ai-body); line-height: 1.7; color: var(--muted); }
 
-/* ---- website evolution: four things in, one loop, seven things better ---- */
+/* ---- website evolution: one loop, and the line it keeps improving ---- */
 .evo-card {
-  display: grid;
-  justify-items: center;
-  gap: 16px;
-  padding: clamp(24px, 2.8vw, 36px);
+  padding: clamp(26px, 2.8vw, 36px) clamp(18px, 2.4vw, 32px);
   border-radius: var(--r);
   background: var(--tint-blue);
 }
-.evo-say { font-size: var(--ai-body); font-weight: 700; line-height: 1.4; text-align: center; color: var(--navy); }
-.evo-in {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  width: 100%;
-}
-.evo-in li {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  padding: 16px 10px;
-  border-radius: var(--r);
-  background: var(--white);
+.evo-card p {
+  max-width: 40ch;
+  margin: 26px auto 0;
   font-size: var(--ai-body);
-  font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.65;
   text-align: center;
-  color: var(--navy);
+  text-wrap: balance;
+  color: var(--muted);
 }
-.evo-in svg { inline-size: 24px; block-size: 24px; color: var(--blue); }
-.evo-loop {
-  position: relative;
-  display: grid;
-  place-items: center;
-  inline-size: 52px;
-  block-size: 52px;
-  margin-block: 14px;
-  border-radius: 50%;
-  background: var(--green);
-  color: #fff;
-}
-/* the line that runs through the loop, from what goes in to what comes out */
-.evo-loop::before, .evo-loop::after {
-  content: '';
-  position: absolute;
-  left: calc(50% - 1px);
-  inline-size: 2px;
-  block-size: 20px;
-  background: var(--green);
-}
-.evo-loop::before { bottom: 100%; }
-.evo-loop::after { top: 100%; }
-.evo-loop svg { inline-size: 26px; block-size: 26px; }
-.evo-out { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.evo-out li {
-  padding: 6px 14px;
-  border-radius: 99px;
-  background: var(--navy);
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.5;
-  color: #fff;
-}
+.art--loop { display: block; }
+.art--loop text { font-size: 16px; }
+.art--loop .evo-name { font-size: 18px; font-weight: 800; }
+/* the drawing shrinks on a phone, so its labels are set larger inside it */
+@media (max-width: 560px) { .art--loop text { font-size: 18px; } }
 @media (prefers-reduced-motion: no-preference) {
-  .evo-loop svg { animation: evo-turn 9s linear infinite; }
+  .evo-dot { transform-origin: 210px 122px; animation: evo-turn 10s linear infinite; }
 }
 @keyframes evo-turn { to { transform: rotate(360deg); } }
 

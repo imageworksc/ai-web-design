@@ -281,7 +281,7 @@
      holding a ten-minute-old stylesheet renders new markup against old rules
      — which looks like nothing changed, or worse, like the page is broken. A
      name it has never fetched cannot be answered from cache. -->
-<link rel="stylesheet" href="styles.css?v=50">
+<link rel="stylesheet" href="styles.css?v=51">
 </head>
 <body>
 
@@ -387,9 +387,6 @@
     </symbol>
     <symbol id="i-bulb" viewBox="0 0 24 24">
       <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17.2c0-2-3-3.4-3-7.2a6 6 0 0 1 12 0c0 3.8-3 5.2-3 7.2zM9.8 20.8h4.4"/></g>
-    </symbol>
-    <symbol id="i-loop" viewBox="0 0 24 24">
-      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.8 10A8 8 0 0 0 5.6 7.2L3.8 9M4.2 14a8 8 0 0 0 14.2 2.8l1.8-1.8M3.8 4.6V9h4.4M20.2 19.4V15h-4.4"/></g>
     </symbol>
     <symbol id="i-layers" viewBox="0 0 24 24">
       <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -884,27 +881,24 @@
           <a class="btn btn--solid" href="https://www.imageworkscreative.com/web-design-services/website-evolution-plan">Explore Our Website Evolution Service<svg class="icon" width="15" height="15" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
-      <!-- the service as a diagram: what goes in, the loop, what comes out.
-           It is the sentence from the copy, kept as text in reading order. -->
+      <!-- the service as one loop: the four things that feed it stand on the
+           ring, and what it improves is the line underneath -->
       <div class="evo-card reveal">
-        <p class="evo-say">Our Website Evolution service combines</p>
-        <ul class="evo-in">
-          <li><svg aria-hidden="true"><use href="#i-chart"/></svg>Website analytics</li>
-          <li><svg aria-hidden="true"><use href="#i-cursor"/></svg>Customer behavior</li>
-          <li><svg aria-hidden="true"><use href="#i-bulb"/></svg>Professional insights</li>
-          <li><svg aria-hidden="true"><use href="#i-spark"/></svg>AI-assisted production</li>
-        </ul>
-        <span class="evo-loop" aria-hidden="true"><svg><use href="#i-loop"/></svg></span>
-        <p class="evo-say">to continuously improve your website's</p>
-        <ul class="evo-out">
-          <li>Design</li>
-          <li>Content</li>
-          <li>Usability</li>
-          <li>Conversions</li>
-          <li>Functionality</li>
-          <li>SEO</li>
-          <li>AI search visibility</li>
-        </ul>
+        <svg class="art art--loop" viewBox="0 0 420 244" role="img" aria-label="Our Website Evolution service combines website analytics, customer behavior, professional insights, and AI-assisted production">
+          <circle cx="210" cy="122" r="90.5" stroke="#80c34a" stroke-width="4"/>
+          <path d="m206 23 10 8.5-10 8.5M214 204l-10 8.5 10 8.5" stroke="#80c34a" stroke-width="4"/>
+          <circle class="evo-dot" cx="119.5" cy="122" r="7" fill="#143c66"/>
+          <circle cx="146" cy="58" r="27" fill="#fff"/><use href="#i-chart" x="133" y="45" width="26" height="26" color="#1266b5"/>
+          <text x="110" y="54" text-anchor="end">Website<tspan x="110" dy="20">analytics</tspan></text>
+          <circle cx="274" cy="58" r="27" fill="#fff"/><use href="#i-cursor" x="261" y="45" width="26" height="26" color="#1266b5"/>
+          <text x="310" y="54" text-anchor="start">Customer<tspan x="310" dy="20">behavior</tspan></text>
+          <circle cx="274" cy="186" r="27" fill="#fff"/><use href="#i-bulb" x="261" y="173" width="26" height="26" color="#1266b5"/>
+          <text x="310" y="182" text-anchor="start">Professional<tspan x="310" dy="20">insights</tspan></text>
+          <circle cx="146" cy="186" r="27" fill="#fff"/><use href="#i-spark" x="133" y="173" width="26" height="26" color="#1266b5"/>
+          <text x="110" y="182" text-anchor="end">AI-assisted<tspan x="110" dy="20">production</tspan></text>
+          <text class="evo-name" x="210" y="117" text-anchor="middle">Website<tspan x="210" dy="22">Evolution</tspan></text>
+        </svg>
+        <p>Continuously improve your website's design, content, usability, conversions, functionality, SEO, and AI search visibility.</p>
       </div>
     </div>
   </section>
@@ -1044,6 +1038,6 @@
 
 </main>
 
-<script src="script.js?v=50" defer></script>
+<script src="script.js?v=51" defer></script>
 </body>
 </html>
