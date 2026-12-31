@@ -2099,37 +2099,33 @@ a { color: inherit; }
 .tech-card h3 { font-size: 22px; letter-spacing: -.015em; color: var(--navy); }
 .tech-card p { margin-top: 10px; font-size: var(--ai-body); line-height: 1.7; color: var(--muted); }
 
-/* ---- website evolution: a page that keeps growing ---- */
-.evo-grow p {
-  margin-top: 20px;
+/* ---- website evolution: a page, and the layers that keep landing on it ---- */
+.evo-stack p {
+  margin-top: 16px;
   font-size: var(--ai-lead);
   font-weight: 600;
   text-align: center;
   color: var(--muted);
 }
-.art--grow { display: block; }
-.art--grow text { font-size: 16px; }
-/* the drawing shrinks on a phone, so its labels are set larger inside it */
-@media (max-width: 560px) { .art--grow text { font-size: 17.5px; } }
-/* the stem climbs, the leaves open one by one, and then they only stir */
+.art--stack { display: block; }
+.art--stack text { font-size: 16px; }
+.evo-rise { stroke-dasharray: 3 7; }
+/* the layers land one by one, then hover; the lines run up from the page */
 @media (prefers-reduced-motion: no-preference) {
-  .evo-stem { stroke-dasharray: 100; }
-  [data-anim="on"] .reveal:not(.is-revealed) .evo-stem { stroke-dashoffset: 100; }
-  [data-anim="on"] .reveal:not(.is-revealed) .evo-leaf { transform: scale(0); }
-  .is-revealed .evo-stem { animation: evo-climb 1.8s var(--ease) .2s backwards; }
-  .is-revealed .evo-leaf {
-    animation: evo-open .7s var(--ease) var(--at) backwards,
-               evo-stir 4.5s ease-in-out calc(var(--at) + .7s) infinite alternate;
+  .evo-rise { animation: evo-rise 1.2s linear infinite; }
+  [data-anim="on"] .reveal:not(.is-revealed) .evo-layer { opacity: 0; }
+  .is-revealed .evo-layer {
+    animation: evo-land .7s var(--ease) var(--at) backwards,
+               evo-hover 2.6s ease-in-out calc(var(--at) + .7s) infinite alternate;
   }
 }
-.evo-l1 { --at: .5s; }
-.evo-l2 { --at: .75s; }
-.evo-l3 { --at: 1.05s; }
-.evo-l4 { --at: 1.3s; }
-.evo-l5 { --at: 1.6s; }
-@keyframes evo-climb { from { stroke-dashoffset: 100; } }
-@keyframes evo-open { from { transform: scale(0); } }
-@keyframes evo-stir { to { transform: rotate(-5deg); } }
+.evo-l1 { --at: .3s; }
+.evo-l2 { --at: .6s; }
+.evo-l3 { --at: .9s; }
+.evo-l4 { --at: 1.2s; }
+@keyframes evo-rise { to { stroke-dashoffset: -10; } }
+@keyframes evo-land { from { opacity: 0; transform: translateY(-46px); } }
+@keyframes evo-hover { to { transform: translateY(-5px); } }
 
 .faq-answer { font-size: var(--ai-body); }
 
