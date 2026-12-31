@@ -281,7 +281,7 @@
      holding a ten-minute-old stylesheet renders new markup against old rules
      — which looks like nothing changed, or worse, like the page is broken. A
      name it has never fetched cannot be answered from cache. -->
-<link rel="stylesheet" href="styles.css?v=46">
+<link rel="stylesheet" href="styles.css?v=47">
 </head>
 <body>
 
@@ -358,6 +358,7 @@
       <circle cx="36" cy="184" r="5" fill="#80c34a"/><circle cx="150" cy="184" r="5" fill="#1266b5"/><circle cx="264" cy="184" r="5" fill="#143c66"/>
       <path d="M30 198h64v4H30zM144 198h64v4h-64zM258 198h64v4h-64z" fill="#8fa9c4"/><path d="M30 208h84v4H30zM144 208h84v4h-84zM258 208h84v4h-84z" fill="#dde5ef"/>
     </symbol>
+    <clipPath id="hp-frame"><path d="M198 66h154v88H198z"/></clipPath>
     <linearGradient id="art-blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4a94d8"/><stop offset="1" stop-color="#1f62a5"/></linearGradient>
     <!-- the process stops, from Custom Web Design -->
     <symbol id="s-strategy" viewBox="0 0 24 24">
@@ -426,15 +427,45 @@
         </ul>
       </div>
 
-      <!-- Behind, the page a model returns. In front, the same page once a
-           designer has directed it. -->
+      <!-- Behind, the page a model returns. In front, the same page being
+           directed: it builds once, then the cursor picks a colour off the
+           palette and the page takes it. All of it is CSS, and with reduced
+           motion it is simply the finished drawing. -->
       <svg class="art art--hero" viewBox="0 0 490 400" aria-hidden="true" focusable="false">
-        <use href="#p-plain" class="art-card" x="0" y="8" width="290" height="193.3"/>
-        <path class="art-dash" d="M-8 0h306v209H-8z"/>
-        <path class="art-run" pathLength="100" d="M306 60h58q22 0 22 22v36"/><path d="m378 112 8 9 8-9" stroke="#80c34a" stroke-width="3"/>
-        <use href="#p-custom" class="art-card" x="104" y="136" width="386" height="257.3"/>
-        <path class="art-box" d="M10 306h122v58H10z"/><circle cx="38" cy="335" r="12" fill="#143c66"/><circle cx="71" cy="335" r="12" fill="#1266b5"/><circle cx="104" cy="335" r="12" fill="#80c34a"/>
-        <path d="M0 0v30l8-7 6 14 7-3-6-13h11z" fill="#143c66" stroke="#fff" stroke-width="2" transform="translate(196 284)"/>
+        <g class="hp-raw">
+          <use href="#p-plain" class="art-card" x="0" y="8" width="290" height="193.3"/>
+          <path class="art-dash hp-march" d="M-8 0h306v209H-8z"/>
+        </g>
+        <path class="art-run hp-arrow" pathLength="100" d="M306 60h58q22 0 22 22v36"/>
+        <path class="hp-flow" pathLength="100" d="M306 60h58q22 0 22 22v36"/>
+        <path class="hp-tip" d="m378 112 8 9 8-9" stroke="#80c34a" stroke-width="3"/>
+        <g class="hp-page">
+          <g transform="translate(104 136) scale(1.0376)">
+            <path class="art-box" d="M0 0h372v248H0z"/><path d="M0 0h372v28H0z" fill="#f4f7fb"/><path class="hp-accent" d="M0 0h372v3H0z"/>
+            <circle cx="17" cy="14" r="3" fill="#143c66"/><circle cx="29" cy="14" r="3" fill="#1266b5"/><circle cx="41" cy="14" r="3" fill="#80c34a"/><path d="M60 10h200v8H60z" fill="#e6ecf3"/>
+            <path d="M20 42h34v8H20z" fill="#33597f"/><path d="M64 44h16v4H64zM86 44h16v4H86zM108 44h16v4h-16z" fill="#d3e5fa"/>
+            <path class="hp-accent" d="M318 42h34v8h-34z"/>
+            <path class="hp-bar hp-b1" d="M20 73h150v9H20z" fill="#33597f"/>
+            <g class="hp-bar hp-b2"><path class="hp-accent" d="M20 90h104v9H20z"/></g>
+            <path class="hp-bar hp-b3" d="M20 109h124v4H20z" fill="#d3e5fa"/>
+            <path class="hp-bar hp-b4" d="M20 118h92v4H20z" fill="#d3e5fa"/>
+            <g class="hp-bar hp-b5"><path class="hp-accent" d="M20 136h66v18H20z"/></g>
+            <g clip-path="url(#hp-frame)">
+              <path d="M198 66h154v88H198z" fill="url(#art-blue)"/>
+              <circle class="hp-sun" cx="228" cy="90" r="8" fill="#fff" opacity=".85"/>
+              <g class="hp-hill hp-h1"><path class="hp-accent" d="M198 170v-30c34-24 62-6 92-18s42-34 62-36v84z"/></g>
+              <g class="hp-hill hp-h2"><path d="M222 154c30-28 70-6 130-34v50H222z" fill="#fff" opacity=".3"/></g>
+            </g>
+            <g class="hp-tile hp-t1"><path d="M20 168h104v62H20z" fill="#fff" stroke="#e3eaf3"/><circle cx="36" cy="184" r="5" fill="#80c34a"/><path d="M30 198h64v4H30z" fill="#8fa9c4"/><path d="M30 208h84v4H30z" fill="#dde5ef"/></g>
+            <g class="hp-tile hp-t2"><path d="M134 168h104v62H134z" fill="#fff" stroke="#e3eaf3"/><circle cx="150" cy="184" r="5" fill="#1266b5"/><path d="M144 198h64v4h-64z" fill="#8fa9c4"/><path d="M144 208h84v4h-84z" fill="#dde5ef"/></g>
+            <g class="hp-tile hp-t3"><path d="M248 168h104v62H248z" fill="#fff" stroke="#e3eaf3"/><circle cx="264" cy="184" r="5" fill="#143c66"/><path d="M258 198h64v4h-64z" fill="#8fa9c4"/><path d="M258 208h84v4h-84z" fill="#dde5ef"/></g>
+          </g>
+        </g>
+        <g class="hp-palette">
+          <path class="art-box" d="M10 306h122v58H10z"/><circle cx="38" cy="335" r="12" fill="#143c66"/><circle cx="71" cy="335" r="12" fill="#1266b5"/><circle cx="104" cy="335" r="12" fill="#80c34a"/>
+          <circle class="hp-ring" cx="104" cy="335" r="16" stroke="#8fa9c4" stroke-width="2"/>
+        </g>
+        <path class="hp-cursor" d="M0 0v30l8-7 6 14 7-3-6-13h11z" fill="#143c66" stroke="#fff" stroke-width="2" transform="translate(180 288)"/>
       </svg>
     </div>
   </section>
@@ -458,12 +489,10 @@
   <!-- The deep bands re-point the semantic tokens, which is enough for every
        child to flip; nothing inside needs its own dark variant. -->
   <section class="band band--deep" aria-labelledby="so-ai-title">
-    <div class="wrap pair reveal">
-      <h2 class="sec-title" id="so-ai-title"><em>“That's So AI”</em> Is NOT the Reaction You Want.</h2>
-      <div class="stack">
-        <p class="lead">AI fatigue is setting in. People recognize the repetitive layouts, generic imagery, and uninspired messaging. It looks lazy, feels cheap, and sends the wrong message about how much you invest in your brand.</p>
-        <p class="punch">Your website should give customers a reason to choose you, not make you look like everyone else.</p>
-      </div>
+    <div class="wrap wrap--read statement stack reveal">
+      <h2 class="sec-title sec-title--full" id="so-ai-title"><em>“That's So AI”</em> Is NOT the Reaction You Want.</h2>
+      <p class="lead">AI fatigue is setting in. People recognize the repetitive layouts, generic imagery, and uninspired messaging. It looks lazy, feels cheap, and sends the wrong message about how much you invest in your brand.</p>
+      <p class="punch">Your website should give customers a reason to choose you, not make you look like everyone else.</p>
     </div>
   </section>
 
@@ -809,10 +838,12 @@
 
       <div class="tech">
         <article class="tech-card">
+          <span class="cms-icon"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span>
           <h3>Lightweight Websites</h3>
           <p>For smaller websites with straightforward functionality, we use modern, lightweight web technologies that prioritize speed, simplicity, and efficient development.</p>
         </article>
         <article class="tech-card">
+          <span class="cms-icon"><svg aria-hidden="true"><use href="#i-wireframe"/></svg></span>
           <h3>WordPress &amp; Drupal Websites</h3>
           <p>For websites requiring extensive content management, blogs, service pages, integrations, user management, or advanced functionality, we offer AI-assisted WordPress and Drupal website development.</p>
           <p>These platforms provide administrative access, allowing you to manage and publish your own content without coming back to us for every edit.</p>
@@ -852,18 +883,16 @@
 
   <!-- 11 · FINAL CTA ------------------------------------------------------ -->
   <section class="band band--cta" aria-labelledby="final-title" id="start">
-    <div class="wrap pair reveal">
+    <div class="wrap wrap--read stack reveal">
       <h2 class="sec-title sec-title--turn" id="final-title">AI Has Changed Website Design. <em>It Hasn't Replaced the Experts.</em></h2>
-      <div class="stack">
-        <p class="lead">Take advantage of the speed and cost efficiencies of AI without compromising your brand, your credibility, or your customers' experience. Whether you need an affordable professional website or want to create one of the most impressive websites in your industry, our team can help.</p>
-        <div class="btn-row">
-          <a class="btn btn--solid" href="https://www.imageworkscreative.com/lets-grow-your-brand">Book Your Website Design Consultation<svg class="icon" width="15" height="15" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-        <ul class="trust">
-          <li>Award-Winning Creative Agency</li>
-          <li>Building Websites Since 1997</li>
-        </ul>
+      <p class="lead">Take advantage of the speed and cost efficiencies of AI without compromising your brand, your credibility, or your customers' experience. Whether you need an affordable professional website or want to create one of the most impressive websites in your industry, our team can help.</p>
+      <div class="btn-row">
+        <a class="btn btn--solid" href="https://www.imageworkscreative.com/lets-grow-your-brand">Book Your Website Design Consultation<svg class="icon" width="15" height="15" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
+      <ul class="trust">
+        <li>Award-Winning Creative Agency</li>
+        <li>Building Websites Since 1997</li>
+      </ul>
     </div>
   </section>
 
@@ -876,7 +905,7 @@
     <div class="wrap wrap--read">
       <div class="faq reveal">
         <h2 class="sec-title" id="faq-title">AI Website Design FAQs</h2>
-        <details class="faq-item" name="ai-faq" open>
+        <details class="faq-item" name="ai-faq">
           <summary>What is custom AI web design?<span class="faq-mark" aria-hidden="true"><svg width="16" height="16"><use href="#i-chevron"/></svg></span></summary>
           <div class="faq-answer">
             <p>Custom AI web design combines AI-assisted production with professional creative direction, branding, website design, and development. Unlike automated AI website builders, custom AI web design allows experienced professionals to control the visual appearance, messaging, user experience, and functionality of a website around a specific business and its customers.</p>
@@ -987,6 +1016,6 @@
 
 </main>
 
-<script src="script.js?v=46" defer></script>
+<script src="script.js?v=47" defer></script>
 </body>
 </html>
