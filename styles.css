@@ -561,25 +561,8 @@ a { color: inherit; }
 }
 
 /* --------------------------------------------------------------------------
-   UNDER THE HOOD
-   The argument sits still on the left while the five capabilities scroll past
-   it on the right — the section reads as one thought instead of a table
-   floating under a paragraph.
+   THE SERVICE LIST
    -------------------------------------------------------------------------- */
-.cms-split {
-  display: grid;
-  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-  gap: clamp(36px, 5vw, 72px);
-  align-items: start;
-}
-.cms-aside {
-  position: sticky;
-  top: calc(var(--nav-h) + 40px);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 18px;
-}
 .cms-list {
   width: 100%;
   border-radius: var(--r);
@@ -663,12 +646,6 @@ a { color: inherit; }
 /* --------------------------------------------------------------------------
    RESPONSIVE
    -------------------------------------------------------------------------- */
-@media (max-width: 900px) {
-  /* the aside has nothing to stay beside once the list drops below it */
-  .cms-split { grid-template-columns: 1fr; }
-  .cms-aside { position: static; }
-}
-
 @media (max-width: 640px) {
   .btn-row { width: 100%; }
   /* the longer calls wrap inside the button rather than push past the screen */
@@ -1711,14 +1688,40 @@ a { color: inherit; }
 .sec-title--turn em { display: block; }
 .band--deep .sec-title em { color: var(--green); }
 
-/* the one-sentence answer, a step up from the copy under it */
-.definition {
-  font-size: clamp(18px, 1.5vw, 20px);
-  font-weight: 700;
-  line-height: 1.55;
-  letter-spacing: -.01em;
-  color: var(--navy);
+/* the definition, on the house answer plate, held to the reading column */
+.answer-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(28px, 3.4vw, 48px) clamp(28px, 3.6vw, 52px);
+  border-radius: var(--r);
+  border-top: 3px solid var(--blue);
+  background: linear-gradient(180deg, var(--card-top), var(--card-bottom));
+  box-shadow: var(--shadow-card);
 }
+.answer-card__title {
+  font-size: clamp(24px, 2.4vw, 30px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  color: var(--navy);
+  max-width: none;
+  margin-bottom: clamp(14px, 1.4vw, 20px);
+}
+
+.answer-card__def {
+  font-size: var(--ai-lead);
+  font-weight: 700;
+  line-height: 1.75;
+  color: var(--navy);
+  text-wrap: pretty;
+}
+.answer-card__turn {
+  margin-top: 16px;
+  font-size: var(--ai-lead);
+  line-height: 1.75;
+  color: var(--muted);
+}
+.answer-card .btn-row { margin-top: clamp(20px, 2.2vw, 28px); }
 
 /* The deep band re-points its tokens but never its own colour. A light card
    standing on it takes the page's own tokens back. */
@@ -1782,6 +1785,7 @@ a { color: inherit; }
 }
 .stack > .pull { margin-block: 4px; padding-left: 22px; border-left: 3px solid var(--green); }
 .pull blockquote {
+  text-wrap: balance;
   font-size: clamp(20px, 1.9vw, 24px);
   font-style: italic;
   font-weight: 700;
@@ -1804,7 +1808,6 @@ a { color: inherit; }
   stroke-linejoin: round;
 }
 .art text { fill: #143c66; stroke: none; font-size: 15px; font-weight: 700; }
-.art--what text { font-size: 14px; }
 .art-card, .art-box { filter: drop-shadow(0 1px 2px rgba(20, 40, 80, .07)) drop-shadow(0 12px 20px rgba(20, 40, 80, .11)); }
 .art-box { fill: #fff; }
 .art-same { opacity: .42; }
@@ -1958,25 +1961,10 @@ a { color: inherit; }
   .process-item[open]::details-content { block-size: auto; }
 }
 
-/* ---- scope: each tier shows the page it buys ---- */
-.stack > .scope-split { width: 100%; align-items: center; }
-.scope-split .cms-aside { position: static; }
-.art--mini { flex: none; inline-size: 120px; }
+/* ---- scope: one column, the three tiers between the case and the call ---- */
 .spec-body dt { font-size: var(--ai-h3); font-weight: 700; }
 .spec-body dd { font-size: var(--ai-body); line-height: 1.6; }
-.stack > .scope-close {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px 40px;
-  width: 100%;
-  margin-top: clamp(16px, 2.4vw, 28px);
-  padding-top: clamp(24px, 2.6vw, 32px);
-  border-top: 1px solid var(--border);
-}
-.scope-close p { max-width: 680px; font-size: var(--ai-lead); line-height: 1.7; color: var(--muted); }
-.scope-close strong { color: var(--navy); }
-.scope-close .btn { flex: none; }
+.stack > .cms-list { margin-block: 12px; }
 
 /* ---- technology: the two platforms, each drawn over its case ---- */
 .stack > .tech {
@@ -2007,11 +1995,9 @@ a { color: inherit; }
 }
 @media (max-width: 760px) {
   .stack > .tech { grid-template-columns: 1fr; }
-  .stack > .scope-close { flex-direction: column; align-items: stretch; }
 }
 @media (max-width: 560px) {
   .stack > .adv { grid-template-columns: 1fr; }
-  .spec-row { flex-direction: column; align-items: flex-start; }
 }
 
 /* the symbol sheet is never drawn, only referenced */
