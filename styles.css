@@ -1961,10 +1961,21 @@ a { color: inherit; }
   .process-item[open]::details-content { block-size: auto; }
 }
 
-/* ---- scope: one column, the three tiers between the case and the call ---- */
+/* ---- scope: the case and the call on the left, the three tiers beside them.
+   The source order stays case, tiers, call, so one column on a phone still
+   reads the way the copy was written. ---- */
+.scope {
+  display: grid;
+  grid-template-columns: minmax(0, 560px) minmax(0, 520px);
+  grid-template-rows: auto 1fr;
+  justify-content: space-between;
+  column-gap: clamp(36px, 5vw, 72px);
+  row-gap: 20px;
+  align-items: start;
+}
+.scope > .cms-list { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
 .spec-body dt { font-size: var(--ai-h3); font-weight: 700; }
 .spec-body dd { font-size: var(--ai-body); line-height: 1.6; }
-.stack > .cms-list { margin-block: 12px; }
 
 /* ---- technology: the two platforms, each drawn over its case ---- */
 .stack > .tech {
@@ -1988,6 +1999,8 @@ a { color: inherit; }
 
 @media (max-width: 900px) {
   .split { grid-template-columns: 1fr; }
+  .scope { grid-template-columns: 1fr; grid-template-rows: none; row-gap: 28px; }
+  .scope > .cms-list { grid-column: auto; grid-row: auto; }
   .art--hero { max-inline-size: 490px; margin-inline: auto; }
   .split > .art { max-inline-size: 460px; margin-inline: auto; }
   .split > .art--since { max-inline-size: 220px; margin-inline: 0; }
