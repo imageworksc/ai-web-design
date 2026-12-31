@@ -1679,6 +1679,15 @@ a { color: inherit; }
   align-items: center;
 }
 
+/* a band that is only words: the heading on one side, the copy on the other */
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 520px) minmax(0, 560px);
+  justify-content: space-between;
+  gap: 24px clamp(36px, 5vw, 72px);
+  align-items: start;
+}
+
 .lead { font-size: var(--ai-lead); max-width: 640px; }
 .hero-sub { font-size: 18px; }
 .stack .btn-row { margin-top: 10px; }
@@ -1726,7 +1735,7 @@ a { color: inherit; }
 /* The deep band re-points its tokens but never its own colour. A light card
    standing on it takes the page's own tokens back. */
 .band--deep { color: var(--text); }
-.band--deep :is(.ba-stage, .tech-card) {
+.band--deep .ba-stage {
   --navy: #143c66;
   --heading: #143c66;
   --muted: #5a6b82;
@@ -1772,7 +1781,7 @@ a { color: inherit; }
   font-weight: 700;
   line-height: 1.5;
   letter-spacing: -.012em;
-  color: #fff;
+  color: var(--heading, var(--navy));
 }
 .stack > .punch { margin-top: 12px; }
 .punch::before {
@@ -1831,15 +1840,9 @@ a { color: inherit; }
 .art text { fill: #143c66; stroke: none; font-size: 15px; font-weight: 700; }
 .art-card, .art-box { filter: drop-shadow(0 1px 2px rgba(20, 40, 80, .07)) drop-shadow(0 12px 20px rgba(20, 40, 80, .11)); }
 .art-box { fill: #fff; }
-.art-same { opacity: .42; }
 .art-dash { stroke: #9db4cd; stroke-dasharray: 5 6; }
 .art-run { stroke: var(--green); stroke-width: 2.5; }
 .art-run--thick { stroke-width: 5; }
-.art-run--ring { stroke-width: 14; }
-.art--since { max-inline-size: 300px; margin-inline: auto; }
-.art--since text { fill: var(--green); font-size: 16px; text-anchor: middle; }
-.art--since .t-l { fill: #fff; font-size: 62px; font-weight: 800; letter-spacing: -2px; }
-.art--since .t-w { fill: rgba(226, 238, 252, .85); }
 
 /* the lines are drawn in once, when the band is read */
 @media (prefers-reduced-motion: no-preference) {
@@ -1848,7 +1851,7 @@ a { color: inherit; }
 }
 @keyframes art-draw { to { stroke-dashoffset: 0; } }
 
-/* ---- the advantages: a drawing over each, ruled apart rather than boxed ---- */
+/* ---- the advantages: an icon over each, on open ground ---- */
 .stack > .adv {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1856,7 +1859,7 @@ a { color: inherit; }
   width: 100%;
   margin-block: 18px 12px;
 }
-.art--spot { overflow: hidden; background: var(--tint-blue); border-radius: var(--r); margin-bottom: 20px; }
+.adv .cms-icon { margin-bottom: 16px; }
 .adv h3 { font-size: var(--ai-h3); letter-spacing: -.015em; line-height: 1.3; }
 .adv p { margin-top: 8px; font-size: var(--ai-body); line-height: 1.65; color: var(--muted); }
 
@@ -1998,7 +2001,7 @@ a { color: inherit; }
 .spec-body dt { font-size: var(--ai-h3); font-weight: 700; }
 .spec-body dd { font-size: var(--ai-body); line-height: 1.6; }
 
-/* ---- technology: the two platforms, each drawn over its case ---- */
+/* ---- technology: the two platforms, side by side ---- */
 .stack > .tech {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2006,25 +2009,25 @@ a { color: inherit; }
   width: 100%;
   margin-block: 14px 8px;
 }
-.tech-card { padding-bottom: clamp(26px, 2.8vw, 34px); border-radius: var(--r); background: var(--white); overflow: hidden; }
-.tech-card .art { overflow: hidden; background: var(--tint-blue); margin-bottom: 26px; }
-.tech-card:first-child .art { background: var(--tint-green); }
-.tech-card > :is(h3, p) { margin-inline: clamp(22px, 2.6vw, 34px); }
+.tech-card {
+  padding: clamp(24px, 2.8vw, 36px);
+  border-radius: var(--r);
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+}
 .tech-card h3 { font-size: 22px; letter-spacing: -.015em; color: var(--navy); }
 .tech-card p { margin-top: 10px; font-size: var(--ai-body); line-height: 1.7; color: var(--muted); }
 
-.stack > .evo-more { margin-top: 6px; padding-top: 22px; border-top: 1px solid var(--border); }
-.evo-more + .arrow-link { font-size: var(--ai-body); }
+#evolution .arrow-link { font-size: var(--ai-body); }
 
 .faq-answer { font-size: var(--ai-body); }
 
 @media (max-width: 900px) {
-  .split { grid-template-columns: 1fr; }
+  .split, .pair { grid-template-columns: 1fr; }
   .scope, .direction { grid-template-columns: 1fr; grid-template-rows: none; row-gap: 28px; }
   .scope > .cms-list, .direction > .pull { grid-column: auto; grid-row: auto; }
   .art--hero { max-inline-size: 490px; margin-inline: auto; }
   .split > .art { max-inline-size: 460px; margin-inline: auto; }
-  .split > .art--since { max-inline-size: 220px; margin-inline: 0; }
   .stack > .adv { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {

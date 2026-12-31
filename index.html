@@ -281,7 +281,7 @@
      holding a ten-minute-old stylesheet renders new markup against old rules
      — which looks like nothing changed, or worse, like the page is broken. A
      name it has never fetched cannot be answered from cache. -->
-<link rel="stylesheet" href="styles.css?v=45">
+<link rel="stylesheet" href="styles.css?v=46">
 </head>
 <body>
 
@@ -378,6 +378,15 @@
     <symbol id="s-review" viewBox="0 0 24 24">
       <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4.5 5.6v5.6c0 4.8 3.2 8.4 7.5 10.3 4.3-1.9 7.5-5.5 7.5-10.3V5.6z"/><path d="m8.4 12 2.6 2.6 4.8-5.2"/></g>
     </symbol>
+    <symbol id="i-coins" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6.4" rx="7.6" ry="3.2"/><path d="M4.4 6.4V12c0 1.8 3.4 3.2 7.6 3.2s7.6-1.4 7.6-3.2V6.4M4.4 12v5.6c0 1.8 3.4 3.2 7.6 3.2s7.6-1.4 7.6-3.2V12"/></g>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="6.8"/><path d="m15.6 15.6 5 5"/></g>
+    </symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7h7M15.5 7h5M3.5 17h5M13.5 17h7"/><circle cx="13" cy="7" r="2.5"/><circle cx="11" cy="17" r="2.5"/></g>
+    </symbol>
     <symbol id="i-layers" viewBox="0 0 24 24">
       <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="m12 3.2 8.4 4.3-8.4 4.3-8.4-4.3z"/>
@@ -449,26 +458,12 @@
   <!-- The deep bands re-point the semantic tokens, which is enough for every
        child to flip; nothing inside needs its own dark variant. -->
   <section class="band band--deep" aria-labelledby="so-ai-title">
-    <div class="wrap split">
-      <div class="stack reveal">
-        <h2 class="sec-title" id="so-ai-title"><em>“That's So AI”</em> Is NOT the Reaction You Want.</h2>
+    <div class="wrap pair reveal">
+      <h2 class="sec-title" id="so-ai-title"><em>“That's So AI”</em> Is NOT the Reaction You Want.</h2>
+      <div class="stack">
         <p class="lead">AI fatigue is setting in. People recognize the repetitive layouts, generic imagery, and uninspired messaging. It looks lazy, feels cheap, and sends the wrong message about how much you invest in your brand.</p>
         <p class="punch">Your website should give customers a reason to choose you, not make you look like everyone else.</p>
       </div>
-      <!-- eight pages nobody could tell apart, and the one you would remember -->
-      <svg class="art reveal art--same" viewBox="0 0 460 319" aria-hidden="true" focusable="false">
-        <use href="#p-plain" class="art-same" x="0" y="0" width="140" height="93.3"/>
-        <use href="#p-plain" class="art-same" x="160" y="0" width="140" height="93.3"/>
-        <use href="#p-plain" class="art-same" x="320" y="0" width="140" height="93.3"/>
-        <use href="#p-plain" class="art-same" x="0" y="113" width="140" height="93.3"/>
-        <use href="#p-plain" class="art-same" x="320" y="113" width="140" height="93.3"/>
-        <use href="#p-plain" class="art-same" x="0" y="226" width="140" height="93.3"/>
-        <use href="#p-plain" class="art-same" x="160" y="226" width="140" height="93.3"/>
-        <use href="#p-plain" class="art-same" x="320" y="226" width="140" height="93.3"/>
-        <use href="#p-custom" class="art-card" x="122" y="91" width="216" height="144.0"/>
-        <path d="M122 91h216v144H122z" stroke="#80c34a" stroke-width="3"/>
-        <circle cx="338" cy="91" r="17" fill="#80c34a"/><path d="m330.5 91.5 5 5 9.5-10" stroke="#fff" stroke-width="3"/>
-      </svg>
     </div>
   </section>
 
@@ -641,86 +636,32 @@
       <p class="lead reveal">With the right team directing it, AI offers significant advantages for businesses building a new website or improving an existing one.</p>
       <ul class="adv reveal">
         <li>
-          <svg class="art art--spot" viewBox="0 0 320 124" aria-hidden="true" focusable="false">
-            <path d="M40 112h240v2h-240z" fill="#cddcec"/>
-            <ellipse cx="85" cy="104" rx="25" ry="8" fill="#c1d8f0" stroke="#fff" stroke-width="2"/>
-            <ellipse cx="85" cy="93" rx="25" ry="8" fill="#c1d8f0" stroke="#fff" stroke-width="2"/>
-            <ellipse cx="85" cy="82" rx="25" ry="8" fill="#c1d8f0" stroke="#fff" stroke-width="2"/>
-            <ellipse cx="85" cy="71" rx="25" ry="8" fill="#c1d8f0" stroke="#fff" stroke-width="2"/>
-            <ellipse cx="85" cy="60" rx="25" ry="8" fill="#c1d8f0" stroke="#fff" stroke-width="2"/>
-            <ellipse cx="85" cy="49" rx="25" ry="8" fill="#c1d8f0" stroke="#fff" stroke-width="2"/>
-            <ellipse cx="85" cy="38" rx="25" ry="8" fill="#c1d8f0" stroke="#fff" stroke-width="2"/>
-            <ellipse cx="160" cy="104" rx="25" ry="8" fill="#8fb8e2" stroke="#fff" stroke-width="2"/>
-            <ellipse cx="160" cy="93" rx="25" ry="8" fill="#8fb8e2" stroke="#fff" stroke-width="2"/>
-            <ellipse cx="160" cy="82" rx="25" ry="8" fill="#8fb8e2" stroke="#fff" stroke-width="2"/>
-            <ellipse cx="160" cy="71" rx="25" ry="8" fill="#8fb8e2" stroke="#fff" stroke-width="2"/>
-            <ellipse cx="235" cy="104" rx="25" ry="8" fill="#80c34a" stroke="#fff" stroke-width="2"/>
-            <ellipse cx="235" cy="93" rx="25" ry="8" fill="#80c34a" stroke="#fff" stroke-width="2"/>
-            <path d="M112 34c40 2 76 14 104 40" stroke="#143c66" stroke-width="2.5"/><path d="m217 62 1 14-14-1" stroke="#143c66" stroke-width="2.5"/>
-          </svg>
+          <span class="cms-icon"><svg aria-hidden="true"><use href="#i-coins"/></svg></span>
           <h3>Lower Production Costs</h3>
           <p>Spend less on routine production and more on the creative and strategic improvements that matter to your business.</p>
         </li>
         <li>
-          <svg class="art art--spot" viewBox="0 0 320 124" aria-hidden="true" focusable="false">
-            <path d="M28 24h190v11h-190z" fill="#c1d8f0"/><path d="M28 24h62v11h-62z" fill="#5b9bd8"/>
-            <path d="M28 48h190v11h-190z" fill="#c1d8f0"/><path d="M68 48h58v11h-58z" fill="#5b9bd8"/>
-            <path d="M28 72h190v11h-190z" fill="#c1d8f0"/><path d="M106 72h54v11h-54z" fill="#5b9bd8"/>
-            <path d="M28 96h190v11h-190z" fill="#c1d8f0"/><path d="M140 96h46v11h-46z" fill="#80c34a"/>
-            <circle cx="262" cy="64" r="32" fill="#fff" stroke="#80c34a" stroke-width="5"/><path d="M262 44v20l13 8" stroke="#143c66" stroke-width="4"/>
-          </svg>
+          <span class="cms-icon"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span>
           <h3>Faster Website Development</h3>
           <p>Accelerate wireframing, prototyping, development, and revisions without sacrificing professional oversight.</p>
         </li>
         <li>
-          <svg class="art art--spot" viewBox="0 0 320 124" aria-hidden="true" focusable="false">
-            <path d="M22 46h44v62h-44z" fill="#fff" stroke="#d5e2ef"/><path d="M31 58h26v6h-26z" fill="#c1d8f0"/><path d="M31 70h18v4h-18z" fill="#dfe9f4"/>
-            <path d="M76 46h44v62h-44z" fill="#fff" stroke="#d5e2ef"/><path d="M85 58h26v6h-26z" fill="#c1d8f0"/><path d="M85 70h18v4h-18z" fill="#dfe9f4"/>
-            <path d="M200 46h44v62h-44z" fill="#fff" stroke="#d5e2ef"/><path d="M209 58h26v6h-26z" fill="#c1d8f0"/><path d="M209 70h18v4h-18z" fill="#dfe9f4"/>
-            <path d="M254 46h44v62h-44z" fill="#fff" stroke="#d5e2ef"/><path d="M263 58h26v6h-26z" fill="#c1d8f0"/><path d="M263 70h18v4h-18z" fill="#dfe9f4"/>
-            <path class="art-box" d="M130 16h60v92h-60z"/>
-            <path d="M130 16h60v38h-60z" fill="url(#art-blue)"/>
-            <path d="M130 54V44c18-10 38 0 60-16v26z" fill="#80c34a"/>
-            <path d="M140 66h40v7h-40z" fill="#143c66"/>
-            <path d="M140 79h28v4h-28z" fill="#c1d8f0"/>
-            <path d="M140 90h26v9h-26z" fill="#80c34a"/>
-          </svg>
+          <span class="cms-icon"><svg aria-hidden="true"><use href="#i-palette"/></svg></span>
           <h3>Stronger Brand Presentation</h3>
           <p>Stand apart from competitors with professional design, distinctive branding, and more compelling messaging.</p>
         </li>
         <li>
-          <svg class="art art--spot" viewBox="0 0 320 124" aria-hidden="true" focusable="false">
-            <path d="M40 96h46q14 0 14-14V54q0-14 14-14h52q14 0 14 14v14q0 14 14 14h16" stroke="#5b9bd8" stroke-width="3" stroke-dasharray="2 8"/>
-            <circle cx="40" cy="96" r="8" fill="#fff" stroke="#1266b5" stroke-width="3"/>
-            <circle cx="100" cy="66" r="8" fill="#fff" stroke="#1266b5" stroke-width="3"/>
-            <circle cx="180" cy="54" r="8" fill="#fff" stroke="#1266b5" stroke-width="3"/>
-            <rect x="212" y="62" width="80" height="40" rx="2" fill="#80c34a"/><path d="m243 82 7 7 13-14" stroke="#fff" stroke-width="4"/>
-            <path d="M0 0v30l8-7 6 14 7-3-6-13h11z" fill="#143c66" stroke="#fff" stroke-width="2" transform="scale(1) translate(274 88)"/>
-          </svg>
+          <span class="cms-icon"><svg aria-hidden="true"><use href="#i-compass"/></svg></span>
           <h3>Better Customer Experiences</h3>
           <p>Make it easier for customers to find information, understand your value, trust your business, and take action.</p>
         </li>
         <li>
-          <svg class="art art--spot" viewBox="0 0 320 124" aria-hidden="true" focusable="false">
-            <path class="art-box" d="M40 14h240v34H40z"/><circle cx="60" cy="30" r="7" stroke="#1266b5" stroke-width="3"/><path d="m65.5 35.5 5 5" stroke="#1266b5" stroke-width="3"/>
-            <path d="M82 27h108v7h-108z" fill="#c1d8f0"/>
-            <use href="#i-spark" x="250" y="20" width="21" height="21" color="#5c9a2e"/>
-            <path d="M40 58h240v26H40z" fill="#fff" stroke="#80c34a" stroke-width="2"/>
-            <path d="M52 65h96v5h-96z" fill="#143c66"/>
-            <path d="M52 74h150v4h-150z" fill="#c1d8f0"/>
-            <circle cx="264" cy="71" r="7" fill="#80c34a"/>
-            <path d="M52 94h96v5h-96z" fill="#c1d8f0"/>
-            <path d="M52 103h150v4h-150z" fill="#dfe9f4"/>
-          </svg>
+          <span class="cms-icon"><svg aria-hidden="true"><use href="#i-search"/></svg></span>
           <h3>Built for SEO &amp; AI Search</h3>
           <p>Develop your website's content, navigation, and structure around how potential customers discover and research businesses today.</p>
         </li>
         <li>
-          <svg class="art art--spot" viewBox="0 0 320 124" aria-hidden="true" focusable="false">
-            <path d="M44 28h232v5h-232z" fill="#c1d8f0"/><path d="M44 28h76v5h-76z" fill="#1266b5"/><circle cx="120" cy="30" r="11" fill="#fff" stroke="#1266b5" stroke-width="4"/>
-            <path d="M44 62h232v5h-232z" fill="#c1d8f0"/><path d="M44 62h188v5h-188z" fill="#80c34a"/><circle cx="232" cy="64" r="11" fill="#fff" stroke="#80c34a" stroke-width="4"/>
-            <path d="M44 96h232v5h-232z" fill="#c1d8f0"/><path d="M44 96h124v5h-124z" fill="#143c66"/><circle cx="168" cy="98" r="11" fill="#fff" stroke="#143c66" stroke-width="4"/>
-          </svg>
+          <span class="cms-icon"><svg aria-hidden="true"><use href="#i-sliders"/></svg></span>
           <h3>Greater Control Over Your Investment</h3>
           <p>Choose how far to take your website's creative design, content, customization, and functionality.</p>
         </li>
@@ -861,44 +802,17 @@
   </section>
 
   <!-- 9 · TECHNOLOGY ------------------------------------------------------ -->
-  <section class="band band--deep" aria-labelledby="platform-title">
+  <section class="band band--tint" aria-labelledby="platform-title">
     <div class="wrap stack reveal">
       <h2 class="sec-title sec-title--full" id="platform-title">The Right Website Technology <em>for Your Business</em></h2>
       <p class="lead">Professional AI website design doesn't mean you're limited to an AI website builder or a proprietary platform. We recommend the technology that best suits your website's size, functionality, content management requirements, and future plans.</p>
 
       <div class="tech">
         <article class="tech-card">
-          <svg class="art art--tech" viewBox="0 0 520 190" aria-hidden="true" focusable="false">
-            <path class="art-box" d="M110 26h300v164H110z"/>
-            <path d="M110 26h300v24h-300z" fill="#f4f7fb"/>
-            <circle cx="126" cy="38" r="3.5" fill="#143c66"/><circle cx="139" cy="38" r="3.5" fill="#1266b5"/><circle cx="152" cy="38" r="3.5" fill="#80c34a"/>
-            <path d="M134 72h108v10h-108z" fill="#143c66"/>
-            <path d="M134 90h78v10h-78z" fill="#80c34a"/>
-            <path d="M134 114h92v5h-92z" fill="#d3e5fa"/>
-            <path d="M134 125h70v5h-70z" fill="#d3e5fa"/>
-            <path d="M134 146h58v18h-58z" fill="#80c34a"/>
-            <circle cx="332" cy="118" r="46" fill="#eef6e6"/><path d="M338 82 308 124h21l-5 32 31-42h-21z" fill="#80c34a"/>
-            <path d="M40 84h48M20 112h68M48 140h40" stroke="#80c34a" stroke-width="4"/>
-          </svg>
           <h3>Lightweight Websites</h3>
           <p>For smaller websites with straightforward functionality, we use modern, lightweight web technologies that prioritize speed, simplicity, and efficient development.</p>
         </article>
         <article class="tech-card">
-          <svg class="art art--tech" viewBox="0 0 520 190" aria-hidden="true" focusable="false">
-            <path class="art-box" d="M70 26h380v164H70z"/>
-            <path d="M70 26h86v164h-86z" fill="#143c66"/>
-            <circle cx="88" cy="52" r="4" fill="#6d8fb3"/><path d="M100 49h38v6h-38z" fill="#6d8fb3"/>
-            <circle cx="88" cy="76" r="4" fill="#80c34a"/><path d="M100 73h38v6h-38z" fill="#fff"/>
-            <circle cx="88" cy="100" r="4" fill="#6d8fb3"/><path d="M100 97h38v6h-38z" fill="#6d8fb3"/>
-            <circle cx="88" cy="124" r="4" fill="#6d8fb3"/><path d="M100 121h38v6h-38z" fill="#6d8fb3"/>
-            <circle cx="88" cy="148" r="4" fill="#6d8fb3"/><path d="M100 145h38v6h-38z" fill="#6d8fb3"/>
-            <path d="M178 44h96v10h-96z" fill="#143c66"/>
-            <path d="M376 40h54v18h-54z" fill="#80c34a"/>
-            <path d="M178 72h252v26H178z" fill="#fff" stroke="#e3eaf3"/><path d="M188 79h12v12h-12z" fill="#c1daff"/><path d="M210 82h110v6h-110z" fill="#8fa9c4"/><rect x="398" y="79" width="22" height="12" rx="6" fill="#80c34a"/><circle cx="414" cy="85" r="4" fill="#fff"/>
-            <path d="M178 104h252v26H178z" fill="#fff" stroke="#e3eaf3"/><path d="M188 111h12v12h-12z" fill="#c1daff"/><path d="M210 114h86v6h-86z" fill="#8fa9c4"/><rect x="398" y="111" width="22" height="12" rx="6" fill="#80c34a"/><circle cx="414" cy="117" r="4" fill="#fff"/>
-            <path d="M178 136h252v26H178z" fill="#fff" stroke="#e3eaf3"/><path d="M188 143h12v12h-12z" fill="#c1daff"/><path d="M210 146h128v6h-128z" fill="#8fa9c4"/><rect x="398" y="143" width="22" height="12" rx="6" fill="#d5dfea"/><circle cx="404" cy="149" r="4" fill="#fff"/>
-            <path d="M0 0v30l8-7 6 14 7-3-6-13h11z" fill="#143c66" stroke="#fff" stroke-width="2" transform="translate(410 50)"/>
-          </svg>
           <h3>WordPress &amp; Drupal Websites</h3>
           <p>For websites requiring extensive content management, blogs, service pages, integrations, user management, or advanced functionality, we offer AI-assisted WordPress and Drupal website development.</p>
           <p>These platforms provide administrative access, allowing you to manage and publish your own content without coming back to us for every edit.</p>
@@ -916,7 +830,7 @@
         <h2 class="sec-title sec-title--turn" id="evo-title">Build Your Website Once. <em>Improve It Forever.</em></h2>
         <p class="lead">Your website is your most important digital brand asset. It should evolve alongside your business, your customers, and the way people search.</p>
         <p class="lead"><strong>Stop thinking of your website as a project with an expiration date. Build it right, support it properly, and make it better over time.</strong></p>
-        <p class="lead evo-more">Our Website Evolution service combines website analytics, customer behavior, professional insights, and AI-assisted production to continuously improve your website's design, content, usability, conversions, functionality, SEO, and AI search visibility.</p>
+        <p class="lead">Our Website Evolution service combines website analytics, customer behavior, professional insights, and AI-assisted production to continuously improve your website's design, content, usability, conversions, functionality, SEO, and AI search visibility.</p>
         <a class="arrow-link arrow-link--green" href="https://www.imageworkscreative.com/web-design-services/website-evolution-plan">Explore Our Website Evolution Service <svg class="arrow icon" width="15" height="15" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
       <!-- the page as launched, and where steady work takes it -->
@@ -938,9 +852,9 @@
 
   <!-- 11 · FINAL CTA ------------------------------------------------------ -->
   <section class="band band--cta" aria-labelledby="final-title" id="start">
-    <div class="wrap split">
-      <div class="stack reveal">
-        <h2 class="sec-title sec-title--turn" id="final-title">AI Has Changed Website Design. <em>It Hasn't Replaced the Experts.</em></h2>
+    <div class="wrap pair reveal">
+      <h2 class="sec-title sec-title--turn" id="final-title">AI Has Changed Website Design. <em>It Hasn't Replaced the Experts.</em></h2>
+      <div class="stack">
         <p class="lead">Take advantage of the speed and cost efficiencies of AI without compromising your brand, your credibility, or your customers' experience. Whether you need an affordable professional website or want to create one of the most impressive websites in your industry, our team can help.</p>
         <div class="btn-row">
           <a class="btn btn--solid" href="https://www.imageworkscreative.com/lets-grow-your-brand">Book Your Website Design Consultation<svg class="icon" width="15" height="15" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -950,11 +864,6 @@
           <li>Building Websites Since 1997</li>
         </ul>
       </div>
-      <!-- the credential in the line beside it -->
-      <svg class="art reveal art--since" viewBox="0 0 300 300" aria-hidden="true" focusable="false">
-        <circle cx="150" cy="150" r="128" stroke="#fff" stroke-width="14" opacity=".12"/><circle class="art-run art-run--ring" pathLength="100" cx="150" cy="150" r="128" transform="rotate(-90 150 150)"/>
-        <text class="t-s" x="150" y="112">Since</text><text class="t-l" x="150" y="172">1997</text><text class="t-s t-w" x="150" y="204">Building Websites</text>
-      </svg>
     </div>
   </section>
 
@@ -1078,6 +987,6 @@
 
 </main>
 
-<script src="script.js?v=45" defer></script>
+<script src="script.js?v=46" defer></script>
 </body>
 </html>
